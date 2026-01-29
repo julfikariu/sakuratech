@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\TaskController;
 use App\Http\Controllers\Admin\TicketController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\TeamMemberController;
 
 
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
@@ -75,4 +76,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 	Route::resource('payments', PaymentController::class)->names('payments');
 
 	Route::get('/get-projects-by-client/{client}', [ProjectController::class, 'getProjectsByClient'])->name('get-projects-by-client');
+
+	// Manage Team Member
+	Route::resource('team-members', TeamMemberController::class)->names('team-members');
+	// Route::get('team', [TeamController::class, 'team'])->name('team'); // Commented out old route
 });
