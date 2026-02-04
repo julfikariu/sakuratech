@@ -22,6 +22,7 @@ import { index as roles } from '@/routes/admin/role';
 import { index as tasks } from '@/routes/admin/tasks';
 import { index as teamMembers } from '@/routes/admin/team-members';
 import { index as tickets } from '@/routes/admin/tickets';
+import { general } from '@/routes/admin/settings';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import {
@@ -31,6 +32,7 @@ import {
 	ListChecks,
 	Receipt,
 	SquareKanban,
+	Settings,
 	User,
 	Users,
 	WalletCards
@@ -92,6 +94,11 @@ const mainNavItems: NavItem[] = [
 		title: 'Payments',
 		href: payments(),
 		icon: WalletCards,
+	},
+	{
+		title: 'Settings',
+		href: general(),
+		icon: Settings,
 	},
 ];
 

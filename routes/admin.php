@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\TaskController;
 use App\Http\Controllers\Admin\TicketController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TeamMemberController;
 
 
@@ -79,5 +80,10 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
 	// Manage Team Member
 	Route::resource('team-members', TeamMemberController::class)->names('team-members');
-	// Route::get('team', [TeamController::class, 'team'])->name('team'); // Commented out old route
+
+	// Settings
+    Route::prefix('settings')->name('settings.')->group(function () {
+        Route::get('general', [SettingController::class, 'general'])->name('general');
+        Route::post('general', [SettingController::class, 'updateGeneral'])->name('general.update');
+	});
 });
