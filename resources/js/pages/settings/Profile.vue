@@ -12,6 +12,7 @@ import { type BreadcrumbItem } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { dashboard } from "@/routes";
 import PageHeader from '@/components/PageHeader.vue';
+import SinglePhotoUpload from '@/components/SinglePhotoUpload.vue';
 
 interface Props {
     mustVerifyEmail: boolean;
@@ -63,33 +64,47 @@ const breadcrumbs: BreadcrumbItem[] = [
 							class="space-y-6 w-full md:w-[60%]"
 							v-slot="{ errors, processing, recentlySuccessful }"
 						>
-							<div class="grid gap-2">
-								<Label for="name">Name</Label>
-								<Input
-									id="name"
-									class="mt-1 block w-full"
-									name="name"
-									:default-value="user.name"
-									required
-									autocomplete="name"
-									placeholder="Full name"
-								/>
-								<InputError class="mt-2" :message="errors.name" />
+							<div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-2">
+								<Label class="md:w-2/8 md:justify-end" for="name">Name:</Label>
+								<div class="w-full md:w-6/8">
+									<Input
+										id="name"
+										class="mt-1 block w-full"
+										name="name"
+										:default-value="user.name"
+										required
+										autocomplete="name"
+										placeholder="Full name"
+									/>
+									<InputError class="mt-2" :message="errors.name" />
+								</div>
 							</div>
 
-							<div class="grid gap-2">
-								<Label for="email">Email address</Label>
-								<Input
-									id="email"
-									type="email"
-									class="mt-1 block w-full"
-									name="email"
-									:default-value="user.email"
-									required
-									autocomplete="username"
-									placeholder="Email address"
-								/>
-								<InputError class="mt-2" :message="errors.email" />
+							<div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-2">
+								<Label class="md:w-2/8 md:justify-end" for="email">Email address:</Label>
+								<div class="w-full md:w-6/8">
+									<Input
+										id="email"
+										type="email"
+										class="mt-1 block w-full"
+										name="email"
+										:default-value="user.email"
+										required
+										autocomplete="username"
+										placeholder="Email address"
+									/>
+									<InputError class="mt-2" :message="errors.email" />
+								</div>
+							</div>
+
+							<div class="flex flex-col md:flex-row md:items-start gap-2 md:gap-2">
+								<Label class="md:w-2/8 mt-2 md:justify-end" for="email">Photo:</Label>
+								<div class="w-full md:w-6/8">
+									<div class="w-40 h-40 flex items-center mb-4">
+										<SinglePhotoUpload name="avatar" v-model:file="user.avatar" :photoUrl="user.avatar" />
+									</div>
+									<InputError :message="errors.avatar" />
+								</div>
 							</div>
 
 							<div v-if="mustVerifyEmail && !user.email_verified_at">
@@ -113,26 +128,29 @@ const breadcrumbs: BreadcrumbItem[] = [
 								</div>
 							</div>
 
-							<div class="flex items-center gap-4">
-								<Button
-									:disabled="processing"
-									data-test="update-profile-button"
-									>Save</Button
-								>
-
-								<Transition
-									enter-active-class="transition ease-in-out"
-									enter-from-class="opacity-0"
-									leave-active-class="transition ease-in-out"
-									leave-to-class="opacity-0"
-								>
-									<p
-										v-show="recentlySuccessful"
-										class="text-sm text-neutral-600"
+							<div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-2">
+								<Label class="md:w-2/8">&nbsp;</Label>
+								<div class="w-full md:w-6/8">
+									<Button
+										:disabled="processing"
+										data-test="update-profile-button"
+										>Save</Button
 									>
-										Saved.
-									</p>
-								</Transition>
+
+									<Transition
+										enter-active-class="transition ease-in-out"
+										enter-from-class="opacity-0"
+										leave-active-class="transition ease-in-out"
+										leave-to-class="opacity-0"
+									>
+										<p
+											v-show="recentlySuccessful"
+											class="text-sm text-neutral-600"
+										>
+											Saved.
+										</p>
+									</Transition>
+								</div>
 							</div>
 						</Form>
 					</CardContent>

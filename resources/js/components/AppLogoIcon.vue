@@ -27,7 +27,7 @@ defineProps<Props>();
         />
     </svg> -->
     <img
-        src="logo.png"
+        :src="$page.props.general_settings.logo"
         :class="className"
         v-bind="$attrs"
         alt="App Logo"

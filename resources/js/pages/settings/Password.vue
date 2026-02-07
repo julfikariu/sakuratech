@@ -163,7 +163,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 											</Tooltip>
 										</TooltipProvider>
 									</div>
-									<p :class="'text-xs ' + (passwordPasteError || confirmPasswordPasteError ? 'text-red-500' : 'text-gray-500') + ' mt-1'"><Info class="w-3 h-3 inline mr-1" /> Password must be between 6-12 characters</p>
+									<p :class="'text-xs ' + (passwordPasteError || confirmPasswordPasteError ? 'text-red-500' : 'text-gray-500') + ' mt-1'"><Info class="w-3 h-3 inline mr-1" /> Password must be between 8-12 characters</p>
 									<InputError :message="errors.password" />
 								</div>
 							</div>

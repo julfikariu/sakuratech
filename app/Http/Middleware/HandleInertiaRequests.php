@@ -2,9 +2,11 @@
 
 namespace App\Http\Middleware;
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Http\Request;
+use App\Models\Setting;
 use Inertia\Middleware;
+use FontLib\Table\Type\name;
+use Illuminate\Http\Request;
+use Illuminate\Foundation\Inspiring;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -44,6 +46,8 @@ class HandleInertiaRequests extends Middleware
 
         [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
 
+		$settings = Setting::where('group', 'general')->pluck('value', 'key')->toArray();
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
@@ -56,6 +60,14 @@ class HandleInertiaRequests extends Middleware
                 'type' => fn () => $request->session()->get('flash.type', 'success'),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+			'general_settings' => [
+				'name' => $settings['company_name'] ?? config('app.name'),
+				'logo' => $settings['company_logo'] ?? config('app.logo'),
+				'favicon' => config('app.favicon'),
+				'address' => $settings['company_address'] ?? config('app.address'),
+				'email' => $settings['company_email'] ?? config('app.email'),
+				'phone' => $settings['company_phone'] ?? config('app.phone'),
+			],
         ];
     }
 }
