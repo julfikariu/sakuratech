@@ -62,7 +62,7 @@ class HandleInertiaRequests extends Middleware
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
 			'general_settings' => [
 				'name' => $settings['company_name'] ?? config('app.name'),
-				'logo' => $settings['company_logo'] ?? config('app.logo'),
+				'logo' => $settings['company_logo'] ?? asset('logo.png'),
 				'favicon' => config('app.favicon'),
 				'address' => $settings['company_address'] ?? config('app.address'),
 				'email' => $settings['company_email'] ?? config('app.email'),

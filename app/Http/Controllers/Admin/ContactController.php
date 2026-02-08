@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Models\Contact;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Str;
 
 class ContactController extends Controller
 {
@@ -12,8 +13,8 @@ class ContactController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {        
-        $paginator = Contact::paginate(10)->withQueryString();
+    {
+        $paginator = Contact::filtered(request()->only('q'))->orderBy('created_at', 'desc')->paginate(25)->withQueryString();
 
         $paginator->getCollection()->transform(function ($contact) {
             return [
@@ -21,13 +22,14 @@ class ContactController extends Controller
                 'name'        => $contact->name,
                 'email'       => $contact->email,
                 'subject'     => $contact->subject,
-                'message'     => $contact->message,
+                'message'     => Str::limit($contact->message, 50, '...'),
                 'created_at'  => $contact->created_at?->format('d M Y, h:i A'),
             ];
         });
 
         return inertia('admin/contacts/Index', [
             'contacts' => $paginator,
+			'filters'  => request()->only('q'),
         ]);
     }
 

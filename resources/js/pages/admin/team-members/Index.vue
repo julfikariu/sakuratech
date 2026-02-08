@@ -57,14 +57,14 @@ const breadcrumbs: BreadcrumbItem[] = [
     <AppLayout>
 
         <div class="p-6">
-            <PageHeader title="All Team Members" description="" :breadcrumbs="breadcrumbs">
+            <PageHeader title="Team Members" description="/ List" :breadcrumbs="breadcrumbs">
+				<ModalLink  :href="teamMemberCreate().url" :variant="'save'" title="Create New Team Member">
+                    <Plus /> Add New
+                </ModalLink>
 
             </PageHeader>
 
             <div class="flex justify-between items-center w-full">
-                <ModalLink  :href="teamMemberCreate().url" :variant="'save'" title="Create New Team Member">
-                    <Plus /> Add New
-                </ModalLink>
 
                 <div class="w-1/3">
                     <!-- <Search /> -->

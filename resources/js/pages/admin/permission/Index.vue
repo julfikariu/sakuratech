@@ -78,7 +78,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                 </Modal>
             </Transition>
 
-            <PageHeader title="All Permissions" description="" :breadcrumbs="breadcrumbs">
+            <PageHeader title="Permission" description="/ List" :breadcrumbs="breadcrumbs">
                 <Button variant="save" @click="addPermission">
                     <Plus class="w-4 h-4" /> Add New
                 </Button>

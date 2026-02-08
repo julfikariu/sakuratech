@@ -23,6 +23,9 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             ContactSeeder::class,
+			RolesTableSeeder::class,
+			PermissionsTableSeeder::class,
+			AllPermissionsToAdminSeeder::class,
             TicketSeeder::class,
         ]);
     }

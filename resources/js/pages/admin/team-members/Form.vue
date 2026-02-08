@@ -11,6 +11,7 @@ import { modal, close } from '@/composables/useModal';
 import { store as teamMemberStore } from '@/routes/admin/team-members';
 import { update as teamMemberUpdate } from '@/routes/admin/team-members';
 import RequiredSign from '@/components/RequiredSign.vue';
+import { Toast } from '@/composables/useToast';
 
 interface Role {
 	id: number;
@@ -50,6 +51,10 @@ function submitForm() {
 				form.reset();
 				close();
 				modal.value = null;
+				Toast.fire({
+                    icon: 'success',
+                    title: 'Team member updated successfully!',
+                });
 			},
 			onError: (e) => {
 				console.log('Error occurred', e);
@@ -62,6 +67,10 @@ function submitForm() {
 				form.reset();
 				close();
 				modal.value = null;
+				Toast.fire({
+					icon: 'success',
+					title: 'Team member created successfully!',
+				});
 			}
 		});
 	}
@@ -71,7 +80,7 @@ function submitForm() {
 
 <template>
 	<Modal :show="true" :size="'lg'" :title="props.is_edit ? 'Edit Team Member' : 'Create Team Member'" @close="close">
-		<div class="pb-6">
+		<div class="pb-6 pr-6">
 			<form @submit.prevent="submitForm">
 				<div class="grid gap-6">
 
@@ -137,7 +146,7 @@ function submitForm() {
 								<Save v-else class="w-4 h-4" /> Save
 							</Button>
 							<Button type="button" class="cursor-pointer" variant="secondary" @click.prevent="close">
-								<X class="w-4 h-4" /> Cancel
+								<X class="w-4 h-4" /> Close
 							</Button>
 						</div>
 					</div>

@@ -20,7 +20,7 @@ class RolesTableSeeder extends Seeder
                 'created_at'  => now(),
                 'updated_at'  => now(),
             ], [
-                'name'        => 'Staff/Employee Manager',
+                'name'        => 'Staff/Employee',
                 'guard_name'  => 'web',
                 'description' => 'Access to their assigned data',
                 'created_at'  => now(),

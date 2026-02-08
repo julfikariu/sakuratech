@@ -1,5 +1,6 @@
 import Swal from 'sweetalert2';
 import { router } from '@inertiajs/vue3';
+import { Toast } from '@/composables/useToast';
 
 async function deleteBySwal(href: string, name: string) {
     const result = await Swal.fire({
@@ -24,7 +25,11 @@ async function deleteBySwal(href: string, name: string) {
         router.delete(href, {
             onSuccess: () => {
                 Swal.close();
-                Swal.fire('Deleted!', `The ${name} has been deleted.`, 'success');
+                // Swal.fire('Deleted!', `The ${name} has been deleted.`, 'success');
+				Toast.fire({
+					icon: 'success',
+					title: `${name} deleted successfully!`,
+				});
             },
             onError: () => {
                 Swal.close();

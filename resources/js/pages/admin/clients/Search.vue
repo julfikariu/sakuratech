@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { RefreshCw, Search } from "lucide-vue-next";
-import UserBranchDeptFilter from "@/components/UserBranchDeptFilter.vue";
 import { Link,useForm } from '@inertiajs/vue3';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
-import { index as ContactsIndex } from "@/routes/admin/contacts";
+import { index as ClientIndex } from "@/routes/admin/clients";
 import { Button } from '@/components/ui/button';
 
 const form = useForm({
@@ -13,7 +12,7 @@ const form = useForm({
 
 // Apply filters
 function applyFilters() {
-    form.get(ContactsIndex().url, {
+    form.get(ClientIndex().url, {
         preserveState: true,
         replace: true,
         preserveScroll: true
@@ -35,7 +34,7 @@ function applyFilters() {
                     <Search class="w-4 h-4 text-white stroke-[2.5]" />
                 </button>
 
-                <Link :href="ContactsIndex().url">
+                <Link :href="ClientIndex().url">
                     <Button variant="reset" class="flex items-center gap-2 border-l-0 rounded-l-none h-9">
                         <RefreshCw class="w-4 h-4" />
                     </Button>

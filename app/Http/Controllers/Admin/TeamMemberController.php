@@ -18,6 +18,10 @@ class TeamMemberController extends Controller
 	public function index()
 	{
 		$teamMembers = User::with('roles')
+			->whereHas('roles', function ($query) {
+				$query->where('name', '!=', 'Client');
+			})
+			->orderBy('id', 'desc')
 			->paginate(10);
 
 		return Inertia::render('admin/team-members/Index', [
@@ -31,7 +35,7 @@ class TeamMemberController extends Controller
 	public function create()
 	{
 		return Inertia::render('admin/team-members/Form', [
-			'roles' => Role::all(),
+			'roles' => Role::where('name', '!=', 'Client')->get(),
 			'is_edit' => false,
 		]);
 	}

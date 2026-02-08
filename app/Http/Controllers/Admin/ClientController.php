@@ -1,4 +1,4 @@
-<?php 
+<?php
 namespace App\Http\Controllers\Admin;
 
 use App\Models\User;
@@ -16,7 +16,9 @@ class ClientController extends Controller
 {
     public function index()
     {
-        $paginator = Client::paginate(10)->withQueryString();
+        $paginator = Client::filtered(request()->only('q'))
+					->orderBy('created_at', 'desc')
+					->paginate(25)->withQueryString();
 
         $paginator->getCollection()->transform(function ($client) {
             return [
@@ -44,14 +46,14 @@ class ClientController extends Controller
 
     public function store(ClientRequest $request)
     {
-        
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => bcrypt($request->password),
         ]);
 
-        // $user->assignRole('Client');
+        $user->assignRole('Client');
 
         Client::create([
             'user_id'      => $user->id,
@@ -60,7 +62,8 @@ class ClientController extends Controller
             'address'      => $request->address,
             'website'      => $request->website,
             'status'       => $request->status,
-        ]); 
+        ]);
+
 
         return redirect()->route('admin.clients.index')->with('flash', [
             'message' => 'Client created successfully!',
@@ -93,7 +96,7 @@ class ClientController extends Controller
     public function edit(Client $client)
     {
         $data = [
-            'id'        => $client->id,            
+            'id'        => $client->id,
             'name'      => $client->user->name,
             'email'     => $client->user->email,
             'company_name' => $client->company_name,
@@ -148,10 +151,10 @@ class ClientController extends Controller
 
     public function destroy(Client $client): RedirectResponse
     {
-        
+
         $client->user->delete();
         $client->delete();
-        
+
         return redirect()->route('admin.clients.index')->with('flash', [
             'message' => 'Client deleted successfully!',
             'type' => 'success'
@@ -174,8 +177,8 @@ class ClientController extends Controller
 
     public function invoices(Client $client)
     {
-        $paginator = $client->invoices()->paginate(10); 
-                
+        $paginator = $client->invoices()->paginate(10);
+
         $invoices = $paginator->through(
                     fn ($invoice) => (new InvoiceResource($invoice))->toArray(request())
                 );
@@ -199,7 +202,7 @@ class ClientController extends Controller
     public function changePasswordForm(Client $client)
     {
         $data = [
-            'id'        => $client->id,            
+            'id'        => $client->id,
             'company_name' => $client->company_name,
             'email'     => $client->user->email,
         ];

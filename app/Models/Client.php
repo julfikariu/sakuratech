@@ -17,7 +17,7 @@ class Client extends Model
 
     /**
      * Get the projects for the client.
-     * 
+     *
      * @return HasMany
      */
     public function projects()
@@ -27,7 +27,7 @@ class Client extends Model
 
     /**
      * Get the user that owns the client.
-     * 
+     *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function user()
@@ -37,7 +37,7 @@ class Client extends Model
 
     /**
      * Get the invoices for the client.
-     * 
+     *
      * @return HasMany
      */
     public function invoices()
@@ -47,7 +47,7 @@ class Client extends Model
 
     /**
      * Get the payments for the client.
-     * 
+     *
      * @return HasMany
      */
     public function payments()
@@ -55,5 +55,17 @@ class Client extends Model
         return $this->hasMany(Payment::class);
     }
 
-    
+	public function scopeFiltered($query, array $filters)
+	{
+		if ($filters['q'] ?? false) {
+			$query->where(function ($query) use ($filters) {
+				$search = '%' . $filters['q'] . '%';
+				$query->where('company_name', 'like', $search)
+					->orWhere('phone', 'like', $search)
+					->orWhere('address', 'like', $search)
+					->orWhere('website', 'like', $search);
+			});
+		}
+	}
+
 }
