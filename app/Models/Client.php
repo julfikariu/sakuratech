@@ -7,53 +7,54 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Client extends Model
 {
-    protected $fillable = [
-        'user_id',
-        'company_name',
-        'phone',
-        'address',
-        'website',
-    ];
+	protected $fillable = [
+		'user_id',
+		'company_name',
+		'phone',
+		'address',
+		'website',
+		'status',
+	];
 
-    /**
-     * Get the projects for the client.
-     *
-     * @return HasMany
-     */
-    public function projects()
-    {
-        return $this->hasMany(Project::class);
-    }
+	/**
+	 * Get the projects for the client.
+	 *
+	 * @return HasMany
+	 */
+	public function projects()
+	{
+		return $this->hasMany(Project::class);
+	}
 
-    /**
-     * Get the user that owns the client.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
+	/**
+	 * Get the user that owns the client.
+	 *
+	 * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+	 */
+	public function user()
+	{
+		return $this->belongsTo(User::class);
+	}
 
-    /**
-     * Get the invoices for the client.
-     *
-     * @return HasMany
-     */
-    public function invoices()
-    {
-        return $this->hasMany(Invoice::class);
-    }
+	/**
+	 * Get the invoices for the client.
+	 *
+	 * @return HasMany
+	 */
+	public function invoices()
+	{
+		return $this->hasMany(Invoice::class);
+	}
 
-    /**
-     * Get the payments for the client.
-     *
-     * @return HasMany
-     */
-    public function payments()
-    {
-        return $this->hasMany(Payment::class);
-    }
+	/**
+	 * Get the payments for the client.
+	 *
+	 * @return HasMany
+	 */
+	public function payments()
+	{
+		return $this->hasMany(Payment::class);
+	}
 
 	public function scopeFiltered($query, array $filters)
 	{
@@ -67,5 +68,4 @@ class Client extends Model
 			});
 		}
 	}
-
 }
