@@ -106,7 +106,7 @@ class ClientController extends Controller
             'status'    => $client->status,
         ];
 
-        return Inertia::render('admin/clients/Form', [
+        return Inertia::render('admin/clients/Edit', [
             'client' => $data,
             'is_edit' => true,
         ]);
