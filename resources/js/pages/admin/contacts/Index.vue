@@ -3,19 +3,15 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
-  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
 import { Button } from '@/components/ui/button';
-import { Plus, Eye, SquarePen, Trash2Icon } from 'lucide-vue-next';
-import { Link } from '@inertiajs/vue3';
+import { Eye, Trash2Icon } from 'lucide-vue-next';
 import { dashboard } from "@/routes";
 import { type BreadcrumbItem } from '@/types';
-import PageHeader from '@/components/PageHeader.vue';
 import NoResults from '@/components/NoResults.vue';
 import type { Contact, PaginationLink } from '@/types/models';
 import Pagination from '@/components/Pagination.vue';
@@ -53,21 +49,22 @@ const breadcrumbs: BreadcrumbItem[] = [
 </script>
 
 <template>
-    <AppLayout>
+    <AppLayout :breadcrumbs="breadcrumbs">
 
         <div class="p-6">
-            <PageHeader title="All Contacts" description="" :breadcrumbs="breadcrumbs">
-                <!-- <Button variant="save" @click="">
-                    <Plus /> Add New
-                </Button> -->
-            </PageHeader>
+			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">List of all contacts</h2>
+					</div>
+				</div>
 
-            <div class="flex justify-between items-center w-full">
-                <div></div>
-                <div class="w-1/3">
-                    <Search />
-                </div>
-            </div>
+				<!-- Right  -->
+				<div>
+				 	<Search />
+				</div>
+			</div>
 
             <div v-if="props.contacts && props.contacts.data.length > 0"
                 class="overflow-x-auto bg-white dark:bg-gray-900 rounded shadow">
@@ -92,7 +89,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                             <TableCell class="text-right flex gap-2 justify-end">
                                 <ModalLink :href="contactShow(item.id).url" :itemid="item.id" variant="details" :size="'sm'">
                                     <Eye class="w-4 h-4" />
-                                </ModalLink>                               
+                                </ModalLink>
                                 <Button @click="deleteBySwal(contactDestroy({ contact: item.id }).url, 'contact')" variant="delete" size="sm">
                                     <Trash2Icon class="w-4 h-4" />
                                 </Button>

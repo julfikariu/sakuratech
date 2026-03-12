@@ -5,6 +5,12 @@ import Modal from '@/components/Modal.vue';
 import { modal, close } from '@/composables/useModal';
 import { X } from 'lucide-vue-next';
 import { type Contact } from '@/types/models';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableRow,
+} from '@/components/ui/table';
 
 const props = defineProps<{
     contact: Contact;
@@ -13,45 +19,46 @@ const props = defineProps<{
 
 <template>
     <Modal :show="true" :size="'lg'" title="Contact Details" @close="close">
-        <div class="pb-6 px-4">
-            <div class="grid gap-6">
-                <!-- Name -->
-                <div class="flex items-center">
-                    <Label class="w-1/4 text-right mr-4 font-bold text-gray-700">Name :</Label>
-                    <div class="w-3/4 text-gray-800">{{ props.contact.name }}</div>
-                </div>
 
-                <!-- Email -->
-                <div class="flex items-center">
-                    <Label class="w-1/4 text-right mr-4 font-bold text-gray-700">Email :</Label>
-                    <div class="w-3/4 text-gray-800">{{ props.contact.email }}</div>
-                </div>
+		<div class="overflow-x-auto  bg-white dark:bg-gray-900 rounded overflow-y-hidden ">
+		<Table>
+			<TableBody>
+				<TableRow>
+					<TableCell class="py-2 font-semibold text-gray-700 w-1/7">Name</TableCell>
+					<TableCell class="py-2 text-center w-2">:</TableCell>
+					<TableCell class="py-2">{{ props.contact.name }}</TableCell>
+				</TableRow>
+				<TableRow>
+					<TableCell class="py-2 font-semibold text-gray-700 w-1/7">Email</TableCell>
+					<TableCell class="py-2 text-center w-2">:</TableCell>
+					<TableCell class="py-2">{{ props.contact.email }}</TableCell>
+				</TableRow>
+				<TableRow>
+					<TableCell class="py-2 font-semibold text-gray-700 w-1/7">Subject</TableCell>
+					<TableCell class="py-2 text-center w-2">:</TableCell>
+					<TableCell class="py-2">{{ props.contact.subject }}</TableCell>
+				</TableRow>
+				<TableRow>
+					<TableCell class="py-2 font-semibold text-gray-700 w-1/7">Message</TableCell>
+					<TableCell class="py-2 text-center w-2">:</TableCell>
+					<TableCell class="py-2">{{ props.contact.message }}</TableCell>
+				</TableRow>
+				<TableRow>
+					<TableCell class="py-2 font-semibold text-gray-700 w-1/7">Submitted At</TableCell>
+					<TableCell class="py-2 text-center w-2">:</TableCell>
+					<TableCell class="py-2">{{ props.contact.created_at }}</TableCell>
+				</TableRow>
+			</TableBody>
+		</Table>
+		</div>
 
-                <!-- Subject -->
-                <div class="flex items-center">
-                    <Label class="w-1/4 text-right mr-4 font-bold text-gray-700">Subject :</Label>
-                    <div class="w-3/4 text-gray-800">{{ props.contact.subject || 'N/A' }}</div>
-                </div>
+		<template #footer>
+			 <div class="flex justify-start gap-3">
 
-                <!-- Message -->
-                <div class="flex items-start">
-                    <Label class="w-1/4 text-right mr-4 font-bold text-gray-700 mt-1">Message :</Label>
-                    <div class="w-3/4 text-gray-800 whitespace-pre-wrap">{{ props.contact.message }}</div>
-                </div>
-
-                <!-- Date -->
-                <div class="flex items-center">
-                    <Label class="w-1/4 text-right mr-4 font-bold text-gray-700">Submitted At :</Label>
-                    <div class="w-3/4 text-gray-800">{{ props.contact.created_at }}</div>
-                </div>
-
-                <!-- Close Button -->
-                <div class="flex justify-end mt-4 border-t pt-4">
-                    <Button type="button" variant="secondary" @click.prevent="close">
-                        <X class="w-4 h-4 mr-2" /> Close
-                    </Button>
-                </div>
+                <Button @click.prevent="close" variant="secondary" class="cursor-pointer">
+                    <X class="w-4 h-4" /> Close
+                </Button>
             </div>
-        </div>
+		</template>
     </Modal>
 </template>

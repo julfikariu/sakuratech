@@ -2,6 +2,15 @@
 import AppLayout from '@/layouts/app/AppSidebarLayout.vue';
 import { useFlashToast } from '@/composables/useFlashToast'
 import { modal, open, close, loading } from '@/composables/useModal'
+import type { BreadcrumbItemType } from '@/types';
+
+interface Props {
+    breadcrumbs?: BreadcrumbItemType[];
+}
+
+withDefaults(defineProps<Props>(), {
+    breadcrumbs: () => [],
+});
 
 useFlashToast();
 </script>
@@ -28,7 +37,7 @@ useFlashToast();
         </div>
     </transition>
 
-    <AppLayout>        
+    <AppLayout :breadcrumbs="breadcrumbs">
         <slot />
     </AppLayout>
 </template>

@@ -37,27 +37,27 @@ const sizeClasses = computed(() => {
         default:
             return props.size ? `w-[${props.size}]` : 'w-[700px]' // support custom like "800px"
     }
-})
+});
 
 watch(
-  () => props.show,
-  (visible) => {
-    document.body.style.overflow = visible ? 'hidden' : '';
+	() => props.show,
+	(visible) => {
+		document.body.style.overflow = visible ? 'hidden' : '';
 
-    // Add/Remove listener based on visibility
-    if (visible) {
-        window.addEventListener('keydown', handleEsc);
-    } else {
-        window.removeEventListener('keydown', handleEsc);
-    }
-  },
-  { immediate: true }
-)
+		// Add/Remove listener based on visibility
+		if (visible) {
+			window.addEventListener('keydown', handleEsc);
+		} else {
+			window.removeEventListener('keydown', handleEsc);
+		}
+	},
+	{ immediate: true }
+);
 
 onBeforeUnmount(() => {
-  document.body.style.overflow = '';
-  window.removeEventListener('keydown', handleEsc); // Safety cleanup
-})
+	document.body.style.overflow = '';
+	window.removeEventListener('keydown', handleEsc); // Safety cleanup
+});
 
 // Close handler
 function close() {
@@ -70,11 +70,11 @@ function close() {
     <div v-if="show" class="fixed inset-0 bg-black/75 flex items-center justify-center z-50" role="dialog"
         aria-modal="true">
 
-        <Card :class="['max-h-[90vh] py-2 gap-4 overflow-y-auto bg-white dark:bg-gray-900 shadow-lg rounded-lg', sizeClasses]">
+        <Card :class="['max-h-[90vh] py-0 gap-4 overflow-y-auto bg-white dark:bg-gray-900 shadow-lg rounded-lg', sizeClasses]">
             <!-- Header -->
             <CardHeader
                 class="flex justify-between items-center px-3 !py-2 border-b border-gray-200 dark:border-gray-700">
-                <h2 class="text-lg font-semibold">{{ title }}</h2>
+                <h2 class="text-lg py-1 font-semibold">{{ title }}</h2>
                 <button @click="close"
                     class="text-gray-500 dark:text-gray-300 hover:text-red-700 dark:hover:text-red-500 text-2xl leading-none cursor-pointer"
                     aria-label="Close modal">
@@ -83,13 +83,13 @@ function close() {
             </CardHeader>
             <Transition name="modal">
                 <!-- Body -->
-                <CardContent class="overflow-x-auto max-h-[80vh] overflow-y-auto px-2">
+                <CardContent class="overflow-x-auto max-h-[80vh] overflow-y-auto px-3">
                     <slot />
                 </CardContent>
             </Transition>
 
             <!-- Footer (optional slot for actions) -->
-            <CardFooter v-if="$slots.footer" class="border-t !py-2 border-gray-200 dark:border-gray-700">
+            <CardFooter v-if="$slots.footer" class="px-3 !py-2 border-t border-gray-200 dark:border-gray-700">
                 <slot name="footer" />
             </CardFooter>
         </Card>

@@ -13,8 +13,9 @@ type ModalState = {
 const modal = ref<ModalState | null>(null);
 const loading = ref(false); // Loading state for modal content
 const loadingId = ref<number | null>(null) // track which button is loading
+const onCloseCallback = ref<(() => void) | null>(null);
 
-async function open(href: string, id?: number) {
+async function open(href: string, id?: number, callback?: () => void) {
     loading.value = true;
     loadingId.value = id ?? null // store clicked ID
 
@@ -56,6 +57,10 @@ async function open(href: string, id?: number) {
 
 function close() {
     modal.value = null // Hide modal
+	if (onCloseCallback.value) {
+        onCloseCallback.value();
+        onCloseCallback.value = null;
+    }
 }
 
 export { modal, open, close, loading, loadingId };

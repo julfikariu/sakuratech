@@ -24,11 +24,11 @@ function applyFilters() {
 </script>
 
 <template>
-    <form @submit.prevent="applyFilters" class="flex flex-wrap items-center justify-end gap-2 mb-6">
+    <form @submit.prevent="applyFilters" class="flex flex-wrap items-center justify-end gap-2">
 
         <!-- Search -->
          <div class="grid gap-2">
-            <div class="flex items-center mt-6">
+            <div class="flex items-center">
                 <input type="text" v-model="form.q" placeholder="Search..."
                     class="h-9 px-2 border border-gray-300 rounded-l text-sm focus:outline-none" />
                 <button @click="applyFilters"
