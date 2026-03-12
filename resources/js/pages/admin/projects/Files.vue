@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AppLayout from '@/layouts/AppLayout.vue';
-import PageHeader from '@/components/PageHeader.vue';
 import { dashboard } from "@/routes";
 import TabMenu from './TabMenu.vue';
 import { type BreadcrumbItem } from '@/types';
@@ -49,10 +48,18 @@ const addNewFile = () => {
 </script>
 
 <template>
-    <AppLayout>
+    <AppLayout :breadcrumbs="breadcrumbs">
         <div class="p-6">
-            <PageHeader :title="`Project - ${props.project.name ?? ('#' + props.project.id)}`" description=""
-                :breadcrumbs="breadcrumbs" />
+            			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">{{ `Project - ${props.project.name ?? ('#' + props.project.id)}` }}</h2>
+					</div>
+				</div>
+
+				
+			</div>
 
             <TabMenu :project_id="props.project.id" />
 

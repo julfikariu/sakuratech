@@ -3,7 +3,6 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { Plus } from 'lucide-vue-next';
 import { dashboard } from "@/routes";
 import { type BreadcrumbItem } from '@/types';
-import PageHeader from '@/components/PageHeader.vue';
 import { create as projectCreate } from '@/routes/admin/projects';
 import ModalLink from '@/components/ModalLink.vue';
 import ProjectTable from '@/components/projects/ProjectTable.vue';
@@ -33,19 +32,27 @@ const breadcrumbs: BreadcrumbItem[] = [
 </script>
 
 <template>
-    <AppLayout>
+    <AppLayout :breadcrumbs="breadcrumbs">
 
         <div class="p-6">
-            <PageHeader title="All Project" description="" :breadcrumbs="breadcrumbs">
-               
-            </PageHeader>
+            			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">All Project</h2>
+					</div>
+				</div>
 
-            <div class="flex justify-between items-center w-full">
-                <ModalLink  :href="projectCreate().url" :variant="'save'" title="Create New Project">                   
+				<!-- Right Side -->
+				<div>
+					<ModalLink  :href="projectCreate().url" :variant="'save'" title="Create New Project">                   
                     <Plus /> Add New                
                 </ModalLink>
-                               
-                <div class="w-1/3">
+				</div>
+			</div>
+
+            <div class="flex justify-between items-center w-full">
+				<div class="w-1/3">
                     <!-- <Search /> -->
                 </div>
             </div>

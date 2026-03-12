@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import ModalLink from '@/components/ModalLink.vue';
 import NoResults from '@/components/NoResults.vue';
-import PageHeader from '@/components/PageHeader.vue';
 import Pagination from '@/components/Pagination.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { Button } from '@/components/ui/button';
@@ -65,18 +64,27 @@ const breadcrumbs: BreadcrumbItem[] = [
 </script>
 
 <template>
-    <AppLayout>
+    <AppLayout :breadcrumbs="breadcrumbs">
 
         <div class="p-6">
-            <PageHeader title="All Tickets" description="" :breadcrumbs="breadcrumbs">
-            </PageHeader>
+            			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">All Tickets</h2>
+					</div>
+				</div>
 
-            <div class="flex justify-between items-center w-full">
-                <ModalLink  :href="ticketCreate().url" :variant="'save'" title="Create New Ticket">                   
+				<!-- Right Side -->
+				<div>
+					<ModalLink  :href="ticketCreate().url" :variant="'save'" title="Create New Ticket">                   
                     <Plus /> Add New                
                 </ModalLink>
-                                
-                <div class="w-1/3">
+				</div>
+			</div>
+
+            <div class="flex justify-between items-center w-full">
+				<div class="w-1/3">
                     <!-- <Search /> -->
                 </div>
             </div>

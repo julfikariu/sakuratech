@@ -10,7 +10,6 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import RequiredSign from '@/components/RequiredSign.vue';
 import { type BreadcrumbItem } from '@/types';
 import { dashboard } from "@/routes";
-import PageHeader from '@/components/PageHeader.vue';
 import { index as ClientsIndex } from "@/routes/admin/clients";
 import { store as ClientStore } from '@/routes/admin/clients';
 import { update as ClientUpdate } from '@/routes/admin/clients';
@@ -82,13 +81,23 @@ const breadcrumbs: BreadcrumbItem[] = [
 </script>
 
 <template>
-    <AppLayout>
+    <AppLayout :breadcrumbs="breadcrumbs">
         <div class="p-6">
-            <PageHeader title="Clients" description="Create" :breadcrumbs="breadcrumbs">
-                <Button variant="reset" @click="goBack()">
+            			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">Clients</h2>
+					</div>
+				</div>
+
+				<!-- Right Side -->
+				<div>
+					<Button variant="reset" @click="goBack()">
                     <MoveLeft /> Back
-                </Button> 
-            </PageHeader>
+                </Button>
+				</div>
+			</div>
 
 
             <div class="mt-6">

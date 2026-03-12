@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import PageHeader from '@/components/PageHeader.vue';
 import Conversation from '@/components/tickets/Conversation.vue';
 import ReplyForm from '@/components/tickets/ReplyForm.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -30,10 +29,18 @@ const breadcrumbs: BreadcrumbItem[] = [
 </script>
 
 <template>
-<AppLayout>
+<AppLayout :breadcrumbs="breadcrumbs">
     <div class="p-6">
-        <PageHeader :title="`Ticket - ${props.ticket.title}`" description="" :breadcrumbs="breadcrumbs">
-        </PageHeader>
+        			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">{{ `Ticket - ${props.ticket.title}` }}</h2>
+					</div>
+				</div>
+
+				
+			</div>
 
         <div class="mt-6 bg-white dark:bg-gray-900 rounded shadow">
             <div class="p-6">

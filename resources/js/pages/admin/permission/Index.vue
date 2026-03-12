@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import Modal from '@/components/Modal.vue';
 import NoResults from '@/components/NoResults.vue';
-import PageHeader from '@/components/PageHeader.vue';
 import { Button } from '@/components/ui/button';
 import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
 } from '@/components/ui/table';
 import { deleteBySwal } from '@/composables/useSwal';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -21,12 +20,12 @@ import { ref } from 'vue';
 import PermissionForm from './Form.vue';
 
 interface Permission {
-    id: number;
-    name: string;
+	id: number;
+	name: string;
 }
 
 interface Props {
-    permissions: Permission[];
+	permissions: Permission[];
 }
 
 const props = defineProps<Props>();
@@ -36,83 +35,93 @@ const modalMode = ref<'create' | 'edit'>('create');
 const editingPermission = ref<Permission | null>(null);
 
 function addPermission() {
-    modalMode.value = 'create';
-    isModalOpen.value = true;
-    editingPermission.value = null;
+	modalMode.value = 'create';
+	isModalOpen.value = true;
+	editingPermission.value = null;
 }
 
 function closeModal() {
-    isModalOpen.value = false;
+	isModalOpen.value = false;
 }
 
 function editPermission(permission: Permission) {
-    modalMode.value = 'edit';
-    editingPermission.value = permission;
-    isModalOpen.value = true;
+	modalMode.value = 'edit';
+	editingPermission.value = permission;
+	isModalOpen.value = true;
 }
 
 const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard().url,
-    },
-    {
-        title: 'Permissions',
-        href: '',
-    },
+	{
+		title: 'Dashboard',
+		href: dashboard().url,
+	},
+	{
+		title: 'Permissions',
+		href: '',
+	},
 ];
 </script>
 
 <template>
-    <AppLayout>
-        <div class="p-6">
+	<AppLayout :breadcrumbs="breadcrumbs">
+		<div class="p-6">
 
-            <!-- Modal with transition -->
-            <Transition enter-active-class="transition duration-300 ease-out"
-                enter-from-class="transform scale-95 opacity-0" enter-to-class="transform scale-100 opacity-100"
-                leave-active-class="transition duration-200 ease-in" leave-from-class="transform scale-100 opacity-100"
-                leave-to-class="transform scale-95 opacity-0">
-                <Modal v-if="isModalOpen" :show="isModalOpen"
-                    :title="modalMode === 'create' ? 'Add Permission' : 'Edit Permission'" @close="closeModal">
-                    <PermissionForm :mode="modalMode" :permission="editingPermission" @closemodal="closeModal" />
-                </Modal>
-            </Transition>
+			<!-- Modal with transition -->
+			<Transition enter-active-class="transition duration-300 ease-out"
+				enter-from-class="transform scale-95 opacity-0" enter-to-class="transform scale-100 opacity-100"
+				leave-active-class="transition duration-200 ease-in" leave-from-class="transform scale-100 opacity-100"
+				leave-to-class="transform scale-95 opacity-0">
+				<Modal v-if="isModalOpen" :show="isModalOpen"
+					:title="modalMode === 'create' ? 'Add Permission' : 'Edit Permission'" @close="closeModal">
+					<PermissionForm :mode="modalMode" :permission="editingPermission" @closemodal="closeModal" />
+				</Modal>
+			</Transition>
 
-            <PageHeader title="Permission" description="/ List" :breadcrumbs="breadcrumbs">
-                <Button variant="save" @click="addPermission">
-                    <Plus class="w-4 h-4" /> Add New
-                </Button>
-            </PageHeader>
+			<div class="flex items-center justify-between">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">Permission</h2>
+					</div>
+				</div>
 
-            <div v-if="props.permissions && props.permissions.length > 0" class="mt-6 overflow-x-auto">
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>ID</TableHead>
-                            <TableHead>Name</TableHead>
-                            <TableHead class="text-right">Actions</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        <TableRow v-for="permission in props.permissions" :key="permission.id">
-                            <TableCell>{{ permission.id }}</TableCell>
-                            <TableCell>{{ permission.name }}</TableCell>
-                            <TableCell class="text-right flex gap-2 justify-end">
-                                <Button @click="editPermission(permission)" class="p-2" variant="edit" size="sm"
-                                    aria-label="Edit permission">
-                                    <SquarePen class="w-4 h-4" />
-                                </Button>
+				<!-- Right Side -->
+				<div>
+					<Button variant="save" @click="addPermission">
+						<Plus class="w-4 h-4" /> Add New
+					</Button>
+				</div>
+			</div>
 
-                                <Button @click="deleteBySwal(permissionDelete({ id: permission.id }).url, 'permission')"
-                                    variant="delete" size="sm" title="Delete permission">
-                                    <Trash2Icon class="w-4 h-4" />
-                                </Button>
-                            </TableCell>
-                        </TableRow>
-                    </TableBody>
-                </Table>
-            </div>
-            <NoResults v-else />
-        </div>
-    </AppLayout>
+			<div v-if="props.permissions && props.permissions.length > 0" class="mt-4 overflow-x-auto">
+				<Table>
+					<TableHeader>
+						<TableRow>
+							<TableHead>ID</TableHead>
+							<TableHead>Name</TableHead>
+							<TableHead class="text-right">Actions</TableHead>
+						</TableRow>
+					</TableHeader>
+					<TableBody>
+						<TableRow v-for="permission in props.permissions" :key="permission.id">
+							<TableCell>{{ permission.id }}</TableCell>
+							<TableCell>{{ permission.name }}</TableCell>
+							<TableCell class="text-right flex gap-2 justify-end">
+								<Button @click="editPermission(permission)" class="p-2" variant="edit" size="sm"
+									aria-label="Edit permission">
+									<SquarePen class="w-4 h-4" />
+								</Button>
+
+								<Button @click="deleteBySwal(permissionDelete({ id: permission.id }).url, 'permission')"
+									variant="delete" size="sm" title="Delete permission">
+									<Trash2Icon class="w-4 h-4" />
+								</Button>
+							</TableCell>
+						</TableRow>
+					</TableBody>
+				</Table>
+			</div>
+			<NoResults v-else />
+		</div>
+	</AppLayout>
 </template>

@@ -6,7 +6,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useForm } from '@inertiajs/vue3';
 import { Save, LoaderCircle, Settings } from 'lucide-vue-next';
-import PageHeader from '@/components/PageHeader.vue';
 import { dashboard } from "@/routes";
 import { ref } from 'vue';
 
@@ -53,14 +52,21 @@ const breadcrumbs = [
 </script>
 
 <template>
-	<AppLayout>
+	<AppLayout :breadcrumbs="breadcrumbs">
 		<div class="p-6 ">
-			<PageHeader title="System Settings" description="Manage application configuration."
-				:breadcrumbs="breadcrumbs">
-				<template #icon>
+						<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">System Settings</h2>
+					</div>
+				</div>
+
+				<!-- Right Side -->
+				<div>
 					<Settings class="w-6 h-6 text-gray-500" />
-				</template>
-			</PageHeader>
+				</div>
+			</div>
 
 			<form @submit.prevent="submit" class="mt-6 space-y-6">
 

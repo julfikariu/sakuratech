@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import PageHeader from '@/components/PageHeader.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { dashboard } from "@/routes";
 import { index as clientsIndex } from '@/routes/admin/clients';
@@ -35,9 +34,18 @@ const breadcrumbs: BreadcrumbItem[] = [
 </script>
 
 <template>
-<AppLayout>
+<AppLayout :breadcrumbs="breadcrumbs">
     <div class="p-6">
-        <PageHeader :title="`Client - ${props.client.company_name ?? ('#' + props.client.id)}`" description="" :breadcrumbs="breadcrumbs" />
+        			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">{{ `Client - ${props.client.company_name ?? ('#' + props.client.id)}` }}</h2>
+					</div>
+				</div>
+
+				
+			</div>
 
         <TabMenu :client_id="props.client.id" />
        

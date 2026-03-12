@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import PageHeader from '@/components/PageHeader.vue';
 import CommentForm from '@/components/tasks/CommentForm.vue';
 import Comments from '@/components/tasks/Comments.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -40,10 +39,19 @@ const breadcrumbs = [
 </script>
 
 <template>
-    <AppLayout>
+    <AppLayout :breadcrumbs="breadcrumbs">
         <div class="p-6">
             <TabMenu :task_id="props.task.id" />
-            <PageHeader :title="props.task.title" description="" :breadcrumbs="breadcrumbs" />
+            			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">{{ props.task.title }}</h2>
+					</div>
+				</div>
+
+				
+			</div>
 
             <div class="rounded-lg border bg-card p-6">
                 <div class="grid grid-cols-2 gap-6">

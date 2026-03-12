@@ -15,7 +15,6 @@ import { KeyIcon, SquarePen, Trash2Icon, Plus } from 'lucide-vue-next';
 // import RolePermissionModal from '@Modules/DevTool/resources/js/pages/rolepermission/RolePermissionModal.vue';
 import { ref } from 'vue';
 import { type BreadcrumbItem } from '@/types';
-import PageHeader from '@/components/PageHeader.vue';
 import { dashboard } from '@/routes';
 import type { Role } from '@/types/models';
 import NoResults from '@/components/NoResults.vue';
@@ -73,7 +72,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 </script>
 
 <template>
-	<AppLayout>
+	<AppLayout :breadcrumbs="breadcrumbs">
 		<div class="p-6">
 
 			<!-- Modal -->
@@ -81,11 +80,21 @@ const breadcrumbs: BreadcrumbItem[] = [
 				<RoleForm :mode="modalMode" :role="editingRole" @closemodal="closeModal" />
 			</Modal>
 
-			<PageHeader title="All Roles" description="" :breadcrumbs="breadcrumbs">
-				<Button variant="save" @click="addRole">
+						<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">All Roles</h2>
+					</div>
+				</div>
+
+				<!-- Right Side -->
+				<div>
+					<Button variant="save" @click="addRole">
 					<Plus class="w-4 h-4" /> Add New
 				</Button>
-			</PageHeader>
+				</div>
+			</div>
 
 			<div v-if="props.roles && props.roles.length > 0" class="mt-6 overflow-x-auto">
 				<Table>

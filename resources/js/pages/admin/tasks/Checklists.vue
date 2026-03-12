@@ -3,7 +3,6 @@ import ChecklistCommentForm from '@/components/checklists/CommentForm.vue';
 import ChecklistComments from '@/components/checklists/Comments.vue';
 import ModalLink from '@/components/ModalLink.vue';
 import NoResults from '@/components/NoResults.vue';
-import PageHeader from '@/components/PageHeader.vue';
 import { deleteBySwal } from '@/composables/useSwal';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { dashboard } from '@/routes';
@@ -38,10 +37,19 @@ const breadcrumbs: BreadcrumbItem[] = [
 </script>
 
 <template>
-    <AppLayout>
+    <AppLayout :breadcrumbs="breadcrumbs">
         <div class="p-6">
             <TabMenu :task_id="props.task.id" />
-            <PageHeader title="Checklists" description="" :breadcrumbs="breadcrumbs" />
+            			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">Checklists</h2>
+					</div>
+				</div>
+
+				
+			</div>
 
             <div class="flex justify-between items-center w-full mb-4">
                 <ModalLink :href="checklistCreate({ task: props.task.id }).url" :variant="'save'" title="Add Checklist">

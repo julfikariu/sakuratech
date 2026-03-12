@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import TabMenu from './TabMenu.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
-import PageHeader from '@/components/PageHeader.vue';
 import { dashboard } from "@/routes";
 import { index as projectIndex } from '@/routes/admin/projects';
 
@@ -31,10 +30,18 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 <template>
 
-<AppLayout>
+<AppLayout :breadcrumbs="breadcrumbs">
     <div class="p-6">
-        <PageHeader :title="`Project Details - ${props.project.title}`" description="" :breadcrumbs="breadcrumbs">
-        </PageHeader>
+        			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">{{ `Project Details - ${props.project.title}` }}</h2>
+					</div>
+				</div>
+
+				
+			</div>
 
         <TabMenu :project_id="props.project.id" />
         <div class="mt-6 bg-white dark:bg-gray-900 rounded shadow">

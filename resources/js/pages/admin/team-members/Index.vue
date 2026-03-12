@@ -3,7 +3,6 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { Plus } from 'lucide-vue-next';
 import { dashboard } from "@/routes";
 import { type BreadcrumbItem } from '@/types';
-import PageHeader from '@/components/PageHeader.vue';
 import { create as teamMemberCreate } from '@/routes/admin/team-members';
 import ModalLink from '@/components/ModalLink.vue';
 import TeamMemberTable from '@/components/team-members/TeamMemberTable.vue';
@@ -54,15 +53,24 @@ const breadcrumbs: BreadcrumbItem[] = [
 </script>
 
 <template>
-    <AppLayout>
+    <AppLayout :breadcrumbs="breadcrumbs">
 
         <div class="p-6">
-            <PageHeader title="Team Members" description="/ List" :breadcrumbs="breadcrumbs">
-				<ModalLink  :href="teamMemberCreate().url" :variant="'save'" title="Create New Team Member">
+            			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">Team Members</h2>
+					</div>
+				</div>
+
+				<!-- Right Side -->
+				<div>
+					<ModalLink  :href="teamMemberCreate().url" :variant="'save'" title="Create New Team Member">
                     <Plus /> Add New
                 </ModalLink>
-
-            </PageHeader>
+				</div>
+			</div>
 
             <div class="flex justify-between items-center w-full">
 

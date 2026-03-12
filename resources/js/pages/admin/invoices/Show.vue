@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import PageHeader from '@/components/PageHeader.vue';
 import Badge from '@/components/ui/badge/Badge.vue';
 import Button from '@/components/ui/button/Button.vue';
 import {
@@ -85,9 +84,18 @@ const invoiceTotal = computed(() => {
 </script>
 
 <template>
-    <AppLayout>
+    <AppLayout :breadcrumbs="breadcrumbs">
         <div class="p-6">
-            <PageHeader title="Invoice Details" description="" :breadcrumbs="breadcrumbs" />
+            			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">Invoice Details</h2>
+					</div>
+				</div>
+
+				
+			</div>
 
             <div class="">
                 <Card class="w-full">
