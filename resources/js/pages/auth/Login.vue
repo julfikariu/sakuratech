@@ -11,12 +11,18 @@ import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 import { Form, Head } from '@inertiajs/vue3';
+import { ref } from 'vue';
+import { Eye, EyeOff } from 'lucide-vue-next';
 
 defineProps<{
     status?: string;
     canResetPassword: boolean;
     canRegister: boolean;
 }>();
+
+// A ref to toggle password visibility
+const passwordVisible = ref(false);
+
 </script>
 
 <template>
@@ -67,15 +73,22 @@ defineProps<{
                             Forgot password?
                         </TextLink>
                     </div>
-                    <Input
-                        id="password"
-                        type="password"
-                        name="password"
-                        required
-                        :tabindex="2"
-                        autocomplete="current-password"
-                        placeholder="Password"
-                    />
+                    <div class="relative ">
+                        <Input
+                            id="password"
+                            :type="passwordVisible ? 'text' : 'password'"
+                            name="password"
+                            required
+                            :tabindex="2"
+                            autocomplete="current-password"
+                            placeholder="Password"
+                        />
+                        <!-- Eye Icon to toggle password visibility -->
+                        <span @click="passwordVisible = !passwordVisible" class="absolute inset-y-0 end-0 flex items-center z-20 px-3 cursor-pointer text-gray-400 rounded-e-md focus:outline-hidden">
+                            <Eye v-if="passwordVisible" class="w-4 h-4" />
+                            <EyeOff v-else class="w-4 h-4" />
+                        </span>
+                    </div>
                     <InputError :message="errors.password" />
                 </div>
 
