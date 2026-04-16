@@ -12,6 +12,10 @@ class HomeController extends Controller
      */
     public function index()
     {
+		if (request()->header('X-Inertia')) {
+			return inertia()->location(route('home'));
+		}
+
         // Return the Blade view at resources/views/frontend/index.blade.php
         return view('frontend.index');
     }
@@ -19,7 +23,7 @@ class HomeController extends Controller
 
     /**
      * Display the frontend service page using Blade.
-     */    
+     */
     public function service()
     {
 
