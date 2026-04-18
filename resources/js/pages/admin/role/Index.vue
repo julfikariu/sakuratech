@@ -96,46 +96,65 @@ const breadcrumbs: BreadcrumbItem[] = [
 				</div>
 			</div>
 
-			<div v-if="props.roles && props.roles.length > 0" class="mt-6 overflow-x-auto">
-				<Table>
-					<TableHeader>
-						<TableRow>
-							<TableHead>ID</TableHead>
-							<TableHead>Name</TableHead>
-							<TableHead>Description</TableHead>
-							<TableHead class="text-right">Actions</TableHead>
-						</TableRow>
-					</TableHeader>
-					<TableBody>
-						<TableRow v-for="role in props.roles" :key="role.id">
-							<TableCell>{{ role.id }}</TableCell>
-							<TableCell>{{ role.name }}</TableCell>
-							<TableCell>{{ role.description }}</TableCell>
-							<TableCell class="text-right flex gap-2 justify-end">
-								<!-- <Button @click="openPermissionModal(role)" variant="assign" size="sm"
-                                aria-label="Edit Role Permissions">
-                                <KeyIcon class="w-4 h-4" />
-                            </Button> -->
+			 <!-- Table -->
+    <div v-if="props.roles.length > 0" class="overflow-x-auto rounded-xl border border-border bg-card">
+        <Table>
+            <TableHeader>
+                <TableRow class="border-b border-border hover:bg-transparent">
+                    <TableHead class="w-16 text-xs uppercase tracking-wide text-muted-foreground">ID</TableHead>
+                    <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Name</TableHead>
+                    <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Description</TableHead>
+                    <TableHead class="text-center text-xs uppercase tracking-wide text-muted-foreground w-28">Actions</TableHead>
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                <TableRow
+                    v-for="role in props.roles"
+                    :key="role.id"
+                    class="border-b border-border last:border-0 hover:bg-muted/50 transition-colors"
+                >
+                    <TableCell class="py-2">
+                        <span class="inline-flex items-center justify-center text-xs font-medium
+                                     bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300
+                                     rounded-md px-2  min-w-[16px]">
+                            {{ role.id }}
+                        </span>
+                    </TableCell>
+                    <TableCell class="py-2 font-medium text-foreground">{{ role.name }}</TableCell>
+                    <TableCell class="py-2 text-sm text-muted-foreground">{{ role.description }}</TableCell>
+                    <TableCell class="py-2">
+                        <div class="flex gap-1.5 justify-end">
+                            <ModalLink
+                                title="Manage Permissions"
+                                :href="editPermissions({ id: role.id }).url"
+                                variant="show" size="sm"
+                                aria-label="Manage Role Permissions"
+                                class="inline-flex items-center justify-center w-8 h-8 rounded-lg
+                                       border border-border bg-card hover:bg-muted transition-colors text-blue-600">
+                                <KeyIcon class="w-3.5 h-3.5" />
+                            </ModalLink>
 
-								<ModalLink title="Manage Permissions" :href="editPermissions({ id: role.id }).url" variant="show" size="sm"
-									aria-label="Manage Role Permissions">
-									<KeyIcon class="w-4 h-4" />
-								</ModalLink>
+                            <Button
+                                @click="editRole(role)"
+                                variant="ghost" size="sm"
+                                aria-label="Edit role"
+                                class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-green-700 dark:text-green-400">
+                                <SquarePen class="w-3.5 h-3.5" />
+                            </Button>
 
-								<Button @click="editRole(role)" class="p-2" variant="edit" size="sm"
-									aria-label="Edit role">
-									<SquarePen class="w-4 h-4" />
-								</Button>
-
-								<Button @click="deleteBySwal(roleDelete({ id: role.id }).url, 'role')" variant="delete"
-									size="sm" title="Delete role">
-									<Trash2Icon class="w-4 h-4" />
-								</Button>
-							</TableCell>
-						</TableRow>
-					</TableBody>
-				</Table>
-			</div>
+                            <Button
+                                @click="deleteBySwal(roleDelete({ id: role.id }).url, 'role')"
+                                variant="ghost" size="sm"
+                                title="Delete role"
+                                class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-red-600 dark:text-red-400">
+                                <Trash2Icon class="w-3.5 h-3.5" />
+                            </Button>
+                        </div>
+                    </TableCell>
+                </TableRow>
+            </TableBody>
+        </Table>
+    </div>
 			<NoResults v-else />
 		</div>
 	</AppLayout>

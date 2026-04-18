@@ -33,19 +33,19 @@ const isTabActive = (tab: string) => {
 </script>
 
 <template>
-    <div class="bg-white py-4">
-        <nav class="flex flex-wrap items-center gap-6 text-sm font-medium text-gray-700">
-            <template v-for="(tab, index) in tabs" :key="index">
-                <Link :href="tab.route"
-                    class="flex items-center gap-2 border-b-2 pb-1 transition-all duration-200 cursor-pointer" :class="isTabActive(tab.route)
-                        ? 'border-green-500 text-green-600 font-semibold'
-                        : 'border-transparent hover:text-green-600 hover:border-green-400'">
-                <component :is="tab.icon" class="w-4 h-4" />
-                <span>{{ tab.label }}</span>
-                </Link>
-            </template>
-        </nav>
-
-        <Separator class="mt-3" />
-    </div>
+    <div class="bg-background border-b border-border px-0 pt-2 mb-4">
+		<nav class="flex flex-wrap items-center gap-1 text-sm font-medium">
+			<template v-for="(tab, index) in tabs" :key="index">
+				<Link
+					:href="tab.route"
+					class="flex items-center gap-2 px-3 py-2 rounded-md transition-all duration-200 cursor-pointer relative"
+					:class="isTabActive(tab.route)
+						? 'text-primary font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:rounded-full'
+						: 'text-muted-foreground hover:text-foreground hover:bg-muted'">
+					<component :is="tab.icon" class="w-4 h-4 shrink-0" />
+					<span>{{ tab.label }}</span>
+				</Link>
+			</template>
+		</nav>
+	</div>
 </template>

@@ -20,21 +20,28 @@ export const buttonVariants = cva(
         save:
           'bg-green-600 text-white shadow-xs hover:bg-green-700 focus-visible:ring-green-300',
         ghost:
-            'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
-        link: 'text-primary underline-offset-4 hover:underline',
+          'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
+        link:
+          'text-primary underline-offset-4 hover:underline',
         reset:
-            'bg-yellow-500 text-white shadow-xs hover:bg-yellow-600 focus-visible:ring-yellow-200',
-        show:'text-purple-600 dark:text-purple-400 bg-purple-100 hover:bg-purple-200 dark:hover:bg-purple-900/20 rounded-lg hover:border-purple-200 dark:hover:border-purple-800',
-        download:'text-green-600 dark:text-green-400 bg-green-100 hover:bg-green-200 dark:hover:bg-green-900/20 rounded-lg hover:border-green-200 dark:hover:border-green-800',
-        edit:'text-blue-600 dark:text-blue-400 bg-blue-100 hover:bg-blue-200 dark:hover:bg-blue-900/20 rounded-lg hover:border-blue-200 dark:hover:border-blue-800',
-        delete:'text-red-600 dark:text-red-400 bg-red-100 hover:bg-red-200 dark:hover:bg-red-900/20 rounded-lg hover:border-red-200 dark:hover:border-red-800',
-        details:'text-purple-600 dark:text-purple-400 bg-purple-100 hover:bg-purple-200 dark:hover:bg-purple-900/20 rounded-lg hover:border-purple-200 dark:hover:border-purple-800',
+          'bg-yellow-500 text-white shadow-xs hover:bg-yellow-600 focus-visible:ring-yellow-200',
+        show:
+          'border border-purple-200 dark:border-purple-800 text-purple-600 dark:text-purple-400  focus-visible:ring-purple-300 rounded-lg',
+        details:
+          'border border-purple-200 dark:border-purple-800 text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-900/20 hover:bg-purple-100 dark:hover:bg-purple-900/40 focus-visible:ring-purple-300 rounded-lg',
+        edit:
+          'border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400  focus-visible:ring-blue-300 rounded-lg',
+        download:
+          'border border-green-200 dark:border-green-800 text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 hover:bg-green-100 dark:hover:bg-green-900/40 focus-visible:ring-green-300 rounded-lg',
+        delete:
+          'border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-muted text-red-600 dark:text-red-400 focus-visible:ring-red-300 rounded-lg',
       },
       size: {
         default: 'h-9 px-4 py-2 has-[>svg]:px-3',
         sm: 'h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5',
         lg: 'h-10 rounded-md px-6 has-[>svg]:px-4',
         icon: 'size-9',
+        'icon-sm': 'size-8 p-0 rounded-lg', // ✅ icon action buttons
       },
     },
     defaultVariants: {

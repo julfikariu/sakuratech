@@ -92,7 +92,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 					</div>
 				</div>
 
-				
+
 			</div>
 
 	<TabMenu :client_id="props.client.id" />
@@ -100,7 +100,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 	<div class="mt-6">
 		<form @submit.prevent="submitForm">
-			<div class="grid grid-cols-1 gap-6">
+			<div class="grid grid-cols-1 gap-6 bg-card p-4 rounded-md">
 				<div class="flex items-center">
 					<Label class="w-1/8 justify-end mr-4"><RequiredSign /> Company Name :</Label>
 					<div class="w-7/8">
@@ -172,23 +172,21 @@ const breadcrumbs: BreadcrumbItem[] = [
 				</div>
 
 			</div>
-			<div class="flex items-center mt-6">
-				<Label for="status" class="w-1/8 justify-end mr-4"></Label>
-				<div class="flex gap-2 w-1/12">
-					<Button type="submit"
-						variant="save"
-						:disabled="form.processing">
-						<LoaderCircle v-if="form.processing" class="w-4 h-4 animate-spin" />
-						<Save v-if="!form.processing" />  {{ props.is_edit ? 'Update' : 'Create' }}
-					</Button>
 
-					<Link :href="ClientsIndex().url">
-							<Button type="button" variant="destructive" class="gap-1">
-							<X class="w-4 h-4"/>  Cancel
-						</Button>
-					</Link>
-				</div>
-			</div>
+
+			<!-- Actions -->
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-border">
+            <Link :href="ClientsIndex().url">
+                <Button type="button" variant="outline" class="gap-1.5">
+                    <X class="w-4 h-4" /> Cancel
+                </Button>
+            </Link>
+            <Button type="submit" variant="save" :disabled="form.processing" class="gap-1.5 min-w-24">
+                <LoaderCircle v-if="form.processing" class="w-4 h-4 animate-spin" />
+                <Save v-else class="w-4 h-4" />
+                {{ props.is_edit ? 'Update' : 'Create' }}
+            </Button>
+        </div>
 		</form>
 	</div>
 </div>

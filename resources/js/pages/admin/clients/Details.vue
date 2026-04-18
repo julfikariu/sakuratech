@@ -7,6 +7,7 @@ import TabMenu from './TabMenu.vue';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import StatusBadge from '@/components/StatusBadge.vue';
+import { PhoneIcon, MapPinIcon, GlobeIcon, ActivityIcon, CalendarIcon } from 'lucide-vue-next'
 
 interface Client {
     id: number;
@@ -50,55 +51,92 @@ const breadcrumbs: BreadcrumbItem[] = [
 					</div>
 				</div>
 
-				
+
 			</div>
 
             <TabMenu :client_id="props.client.id" />
 
             <div class="">
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Client Details</CardTitle>
-                    </CardHeader>
+                <Card class="overflow-hidden">
+    <!-- Header with avatar -->
+    <CardHeader class="pb-4 border-b border-border">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                <span class="text-sm font-semibold text-primary">
+                    {{ props.client.company_name?.charAt(0).toUpperCase() }}
+                </span>
+            </div>
+            <div>
+                <CardTitle class="text-base">{{ props.client.company_name }}</CardTitle>
+                <p class="text-xs text-muted-foreground mt-0.5">Client Details</p>
+            </div>
+        </div>
+    </CardHeader>
 
-                    <CardContent class=" space-y-4 text-sm">
-                        <div class="grid grid-cols-3 gap-2">
-                            <span class="text-muted-foreground">Company</span>
-                            <span class="col-span-2 font-medium">
-                                {{ props.client.company_name }}
-                            </span>
-                        </div>
+    <CardContent class="p-0">
+        <!-- Detail rows -->
+        <dl class="divide-y divide-border text-sm">
 
-                        <div class="grid grid-cols-3 gap-2">
-                            <span class="text-muted-foreground">Phone</span>
-                            <span class="col-span-2">{{ props.client.phone ?? '—' }}</span>
-                        </div>
+            <div class="grid grid-cols-5 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
+                <dt class="col-span-2 text-muted-foreground flex items-center gap-2">
+                    <PhoneIcon class="w-3.5 h-3.5 shrink-0" />
+                    Phone
+                </dt>
+                <dd class="col-span-3 font-medium text-foreground">
+                    {{ props.client.phone ?? '—' }}
+                </dd>
+            </div>
 
-                        <div class="grid grid-cols-3 gap-2">
-                            <span class="text-muted-foreground">Address</span>
-                            <span class="col-span-2">{{ props.client.address ?? '—' }}</span>
-                        </div>
+            <div class="grid grid-cols-5 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
+                <dt class="col-span-2 text-muted-foreground flex items-center gap-2">
+                    <MapPinIcon class="w-3.5 h-3.5 shrink-0" />
+                    Address
+                </dt>
+                <dd class="col-span-3 font-medium text-foreground">
+                    {{ props.client.address ?? '—' }}
+                </dd>
+            </div>
 
-                        <div class="grid grid-cols-3 gap-2">
-                            <span class="text-muted-foreground">Website</span>
-                            <span class="col-span-2 text-muted-foreground">{{ props.client.website ?? '—' }}</span>
-                        </div>
+            <div class="grid grid-cols-5 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
+                <dt class="col-span-2 text-muted-foreground flex items-center gap-2">
+                    <GlobeIcon class="w-3.5 h-3.5 shrink-0" />
+                    Website
+                </dt>
+                <dd class="col-span-3">
+                    <a
+                        v-if="props.client.website"
+                        :href="props.client.website"
+                        target="_blank"
+                        class="text-primary hover:underline underline-offset-4 font-medium truncate block">
+                        {{ props.client.website }}
+                    </a>
+                    <span v-else class="text-muted-foreground">—</span>
+                </dd>
+            </div>
 
-                        <div class="grid grid-cols-3 gap-2 items-center">
-                            <span class="text-muted-foreground">Status</span>
-                            <span class="col-span-2">
-                                <StatusBadge :status="props.client.status ?? '—'" />
-                            </span>
-                        </div>
+            <div class="grid grid-cols-5 gap-2 px-5 py-3 items-center hover:bg-muted/40 transition-colors">
+                <dt class="col-span-2 text-muted-foreground flex items-center gap-2">
+                    <ActivityIcon class="w-3.5 h-3.5 shrink-0" />
+                    Status
+                </dt>
+                <dd class="col-span-3">
+                    <StatusBadge :status="props.client.status ?? '—'" />
+                </dd>
+            </div>
 
-                        <div class="grid grid-cols-3 gap-2">
-                            <span class="text-muted-foreground">Created At</span>
-                            <span class="col-span-2">
-                                {{ props.client.created_at ?? '—' }}
-                            </span>
-                        </div>
-                    </CardContent>
-                </Card>
+            <div class="grid grid-cols-5 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
+                <dt class="col-span-2 text-muted-foreground flex items-center gap-2">
+                    <CalendarIcon class="w-3.5 h-3.5 shrink-0" />
+                    Created At
+                </dt>
+                <dd class="col-span-3 font-medium text-foreground">
+                    {{ props.client.created_at ?? '—' }}
+                </dd>
+            </div>
+
+        </dl>
+    </CardContent>
+</Card>
             </div>
         </div>
     </AppLayout>

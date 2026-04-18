@@ -8,7 +8,7 @@ const props = defineProps<{
     href: string;
     itemid?: number;
     variant?: string;
-    size?: "sm" | "lg";
+    size?: "sm" | "lg" | "icon-sm";
 }>();
 
 function handleClick(itemId?: number) {
@@ -24,12 +24,12 @@ const buttonVariant = computed<"default" | "cancel" | "destructive" | "outline" 
 
 <template>
     <!-- :disabled="isLoading" -->
-    <Button :variant="buttonVariant" :size="props.size" @click="handleClick(props.itemid)" > 
+    <Button :variant="buttonVariant" :size="props.size" @click="handleClick(props.itemid)" >
         <!-- <template v-if="isLoading">
             <LoaderCircle class="w-4 h-4 animate-spin" />
         </template> -->
- 
+
         <slot />
-        
+
     </Button>
 </template>
