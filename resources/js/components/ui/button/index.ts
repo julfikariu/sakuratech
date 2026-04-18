@@ -19,7 +19,7 @@ export const buttonVariants = cva(
           'bg-blue-600 text-white shadow-xs hover:bg-blue-700 focus-visible:ring-blue-300',
         save:
           'bg-green-600 text-white shadow-xs hover:bg-green-700 focus-visible:ring-green-300',
-        ghost: 
+        ghost:
             'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
         link: 'text-primary underline-offset-4 hover:underline',
         reset:
