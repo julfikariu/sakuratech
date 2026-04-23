@@ -9,7 +9,7 @@ import {  Bell, LoaderCircle, Mail, Save, X, Star, CalendarDays } from 'lucide-v
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Modal from '@/components/Modal.vue';
 import { modal, close } from  '@/composables/useModal';
-import FlatpickerInput from '@/components/FlatpickerInput.vue';
+import DatePicker from '@/components/DatePicker.vue';
 import { store as invoiceStore } from '@/routes/admin/invoices';
 import { update as invoiceUpdate } from '@/routes/admin/invoices';
 // import { getProjectsByClient as getProjectsByClient } from '@/routes/admin/get-projects-by-client';
@@ -38,8 +38,8 @@ interface Invoice {
     notes: string;
 }
 
-interface Props { 
-    clients: Client[]; 
+interface Props {
+    clients: Client[];
     invoice?: Invoice | null;
 }
 
@@ -71,14 +71,14 @@ watch(() => form.client_id, (newClientId) => {
 
 
 function submitForm() {
- 
-    form.post(invoiceStore.url(), {           
+
+    form.post(invoiceStore.url(), {
         onSuccess: () => {
             form.reset();
             close();
-            modal.value=null; 
+            modal.value=null;
         }
-    });    
+    });
 }
 
 </script>
@@ -88,7 +88,7 @@ function submitForm() {
     <div class="pb-6">
             <form @submit.prevent="submitForm">
                 <div class="grid gap-6">
-            
+
                     <div class="flex items-center">
                         <Label class="w-1/8 justify-end mr-4">Client : </Label>
                         <div class="w-7/8">
@@ -127,10 +127,10 @@ function submitForm() {
                                     <span class="p-2 h-9 bg-gray-100 text-sm text-gray-600">
                                         <CalendarDays class="w-4 h-4 mr-1 inline-bloc" />
                                     </span>
-                                    <FlatpickerInput 
+                                    <DatePicker
                                         id="issue_date"
-                                        v-model="form.issue_date"                                     
-                                        placeholder="Select start date..." 
+                                        v-model="form.issue_date"
+                                        placeholder="Select start date..."
                                     />
                                 </div>
 
@@ -138,7 +138,7 @@ function submitForm() {
                                     <span class="p-2 h-9 bg-gray-100  text-sm text-gray-600">
                                         <CalendarDays class="w-4 h-4 inline-bloc" />
                                     </span>
-                                    <FlatpickerInput 
+                                    <DatePicker
                                         id="due_date"
                                         v-model="form.due_date"
                                         placeholder="Select due date"
@@ -146,12 +146,12 @@ function submitForm() {
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-4">
-                                <InputError :message="form.errors.issue_date" /> 
-                                <InputError :message="form.errors.due_date" /> 
+                                <InputError :message="form.errors.issue_date" />
+                                <InputError :message="form.errors.due_date" />
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="flex items-start">
                         <Label class="w-1/8 justify-end mr-4">Notes :</Label>
                         <div class="w-7/8">
@@ -159,7 +159,7 @@ function submitForm() {
                             <InputError :message="form.errors.notes" />
                         </div>
                     </div>
-                   
+
 
                      <!-- Status -->
                     <div class="flex items-center gap-3">
@@ -173,12 +173,12 @@ function submitForm() {
                                 <div class="flex items-center gap-2">
                                     <RadioGroupItem value="paid" id="paid" />
                                     <Label for="paid">Paid</Label>
-                                </div>                                                        
+                                </div>
                             </RadioGroup>
                             <InputError :message="form.errors.status" />
                         </div>
                     </div>
-                  
+
 
                     <div class="flex items-center">
                         <Label class="w-1/8 justify-end mr-4"></Label>
@@ -198,6 +198,6 @@ function submitForm() {
             </form>
         </div>
  </Modal>
-       
+
 
 </template>

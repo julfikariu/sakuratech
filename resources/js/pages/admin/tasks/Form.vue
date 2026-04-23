@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import FlatpickerInput from '@/components/FlatpickerInput.vue';
+import DatePicker from '@/components/DatePicker.vue';
 import InputError from '@/components/InputError.vue';
 import Modal from '@/components/Modal.vue';
 import { Button } from '@/components/ui/button';
@@ -53,7 +53,7 @@ function submitForm() {
             }
         });
     } else {
-        form.post(taskStore.url(), {           
+        form.post(taskStore.url(), {
             onSuccess: () => {
                 form.reset();
                 close();
@@ -141,13 +141,13 @@ function submitForm() {
                                 <span class="p-2 h-9 bg-gray-100 text-sm text-gray-600">
                                     <CalendarDays class="w-4 h-4 inline-bloc" />
                                 </span>
-                                <FlatpickerInput id="due_date" v-model="form.due_date" placeholder="Due date" />
+                                <DatePicker id="due_date" v-model="form.due_date" placeholder="Due date" />
                             </div>
                             <InputError :message="form.errors.due_date" />
                         </div>
                     </div>
 
-                    
+
 
                     <div class="flex items-center">
                         <Label class="w-1/8 justify-end mr-4"></Label>
