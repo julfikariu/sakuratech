@@ -97,48 +97,59 @@ const breadcrumbs: BreadcrumbItem[] = [
 				</div>
 			</div>
 
-			<div v-if="props.clients && props.clients.data.length > 0"
-				class="overflow-x-auto bg-white dark:bg-gray-900 rounded shadow">
+			<div v-if="props.clients && props.clients.data.length > 0" class="overflow-x-auto rounded-xl border border-border bg-card">
 				<Table>
 					<TableHeader>
-						<TableRow>
-							<TableHead>ID</TableHead>
-							<TableHead>Company Name</TableHead>
-							<TableHead>Phone</TableHead>
-							<TableHead>Project</TableHead>
-							<TableHead>Invoice</TableHead>
-							<TableHead>Payments</TableHead>
-							<TableHead>Status</TableHead>
-							<TableHead class="text-right">Actions</TableHead>
+						<TableRow class="border-b border-border hover:bg-transparent">
+							<TableHead class="w-16 text-xs uppercase tracking-wide text-muted-foreground">ID</TableHead>
+							<TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Company Name</TableHead>
+							<TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Phone</TableHead>
+							<TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Project</TableHead>
+							<TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Invoice</TableHead>
+							<TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Payments</TableHead>
+							<TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Status</TableHead>
+							<TableHead class="text-center text-xs uppercase tracking-wide text-muted-foreground w-28">Actions</TableHead>
 						</TableRow>
 					</TableHeader>
 					<TableBody>
-						<TableRow v-for="item in props.clients.data" :key="item.id">
-							<TableCell>{{ item.id }}</TableCell>
-							<TableCell>{{ item.company_name }}</TableCell>
-							<TableCell>{{ item.phone }}</TableCell>
-							<TableCell>{{ item.project }}</TableCell>
-							<TableCell>{{ item.invoice }}</TableCell>
-							<TableCell>{{ item.payment }}</TableCell>
-							<TableCell>
+						<TableRow v-for="item in props.clients.data" :key="item.id" class="border-b border-border last:border-0 hover:bg-muted/50 transition-colors">
+							<TableCell class="py-2">
+								<span class="inline-flex items-center justify-center text-xs font-medium
+								             bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300
+								             rounded-md px-2  min-w-[16px]">
+									{{ item.id }}
+								</span>
+							</TableCell>
+							<TableCell class="py-2 font-medium text-foreground">{{ item.company_name }}</TableCell>
+							<TableCell class="py-2 text-sm text-muted-foreground">{{ item.phone }}</TableCell>
+							<TableCell class="py-2 text-sm text-muted-foreground">{{ item.project }}</TableCell>
+							<TableCell class="py-2 text-sm text-muted-foreground">{{ item.invoice }}</TableCell>
+							<TableCell class="py-2 text-sm text-muted-foreground">{{ item.payment }}</TableCell>
+							<TableCell class="py-2">
 								<StatusBadge :status="item.status" />
 							</TableCell>
-							<TableCell class="text-right flex gap-2 justify-end">
-
-								<Link :href="clientShow(item.id).url">
-									<Button variant="show" size="sm">
-										<Eye class="w-4 h-4" />
+							<TableCell class="py-2">
+								<div class="flex gap-1.5 justify-end">
+									<Link :href="clientShow(item.id).url">
+										<Button variant="ghost" size="sm"
+											aria-label="View client"
+											class="w-8 h-8 p-0 rounded-lg border border-border bg-card hover:bg-muted transition-colors text-blue-600">
+											<Eye class="w-3.5 h-3.5" />
+										</Button>
+									</Link>
+									<Link :href="clientEdit(item.id).url">
+										<Button variant="ghost" size="sm"
+											aria-label="Edit client"
+											class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-green-700 dark:text-green-400">
+											<SquarePen class="w-3.5 h-3.5" />
+										</Button>
+									</Link>
+									<Button @click="deleteBySwal(clientDelete({ id: item.id }).url, 'client')"
+										variant="ghost" size="sm" title="Delete client"
+										class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-red-600 dark:text-red-400">
+										<Trash2Icon class="w-3.5 h-3.5" />
 									</Button>
-								</Link>
-								<Link :href="clientEdit(item.id).url">
-									<Button variant="edit" size="sm">
-										<SquarePen class="w-4 h-4" />
-									</Button>
-								</Link>
-								<Button @click="deleteBySwal(clientDelete({ id: item.id }).url, 'client')"
-									variant="delete" size="sm" title="Delete permission">
-									<Trash2Icon class="w-4 h-4" />
-								</Button>
+								</div>
 							</TableCell>
 						</TableRow>
 					</TableBody>

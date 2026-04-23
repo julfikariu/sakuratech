@@ -60,7 +60,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 				<!-- Left Side -->
 				<div class="flex items-center space-x-3">
 					<div class="flex items-center space-x-2">
-						<h2 class="text-xl font-bold">Team Members</h2>
+						<h2 class="text-xl font-bold">All Team Members</h2>
 					</div>
 				</div>
 

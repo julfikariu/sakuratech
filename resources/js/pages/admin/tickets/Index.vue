@@ -77,8 +77,8 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 				<!-- Right Side -->
 				<div>
-					<ModalLink  :href="ticketCreate().url" :variant="'save'" title="Create New Ticket">                   
-                    <Plus /> Add New                
+					<ModalLink  :href="ticketCreate().url" :variant="'save'" title="Create New Ticket">
+                    <Plus /> Add New
                 </ModalLink>
 				</div>
 			</div>
@@ -90,38 +90,51 @@ const breadcrumbs: BreadcrumbItem[] = [
             </div>
 
             <div v-if="props.tickets && props.tickets.data.length > 0"
-                class="overflow-x-auto bg-white dark:bg-gray-900 rounded shadow">
+                class="overflow-x-auto rounded-xl border border-border bg-card">
                 <Table>
                     <TableHeader>
-                        <TableRow>
-                            <TableHead>ID</TableHead>
-                            <TableHead>Title</TableHead>
-                            <TableHead>Assignee</TableHead>
-                            <TableHead>Priority</TableHead>
-                            <TableHead>Status</TableHead>
-                            <TableHead class="text-right">Actions</TableHead>
+                        <TableRow class="border-b border-border hover:bg-transparent">
+                            <TableHead class="w-16 text-xs uppercase tracking-wide text-muted-foreground">ID</TableHead>
+                            <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Title</TableHead>
+                            <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Assignee</TableHead>
+                            <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Priority</TableHead>
+                            <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Status</TableHead>
+                            <TableHead class="text-center text-xs uppercase tracking-wide text-muted-foreground w-28">Actions</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        <TableRow v-for="item in props.tickets.data" :key="item.id">
-                            <TableCell>{{ item.id }}</TableCell>
-                            <TableCell>{{ item.title }}</TableCell>
-                            <TableCell>{{ item.assignee_name }}</TableCell>
-                            <TableCell>{{ item.priority }}</TableCell>
-                            <TableCell><StatusBadge :status="item.status" /></TableCell>
-                            <TableCell class="text-right flex gap-2 justify-end">                    
-                                <Link :href="ticketShow(item.id).url">
-                                    <Button variant="show" size="sm">
-                                        <Eye class="w-4 h-4" />
+                        <TableRow v-for="item in props.tickets.data" :key="item.id" class="border-b border-border last:border-0 hover:bg-muted/50 transition-colors">
+                            <TableCell class="py-2">
+                                <span class="inline-flex items-center justify-center text-xs font-medium
+                                             bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300
+                                             rounded-md px-2  min-w-[16px]">
+                                    {{ item.id }}
+                                </span>
+                            </TableCell>
+                            <TableCell class="py-2 font-medium text-foreground">{{ item.title }}</TableCell>
+                            <TableCell class="py-2 text-sm text-muted-foreground">{{ item.assignee_name }}</TableCell>
+                            <TableCell class="py-2 text-sm text-muted-foreground">{{ item.priority }}</TableCell>
+                            <TableCell class="py-2"><StatusBadge :status="item.status" /></TableCell>
+                            <TableCell class="py-2">
+                                <div class="flex gap-1.5 justify-end">
+                                    <Link :href="ticketShow(item.id).url">
+                                        <Button variant="ghost" size="sm"
+                                            aria-label="View ticket"
+                                            class="w-8 h-8 p-0 rounded-lg border border-border bg-card hover:bg-muted transition-colors text-blue-600">
+                                            <Eye class="w-3.5 h-3.5" />
+                                        </Button>
+                                    </Link>
+                                    <ModalLink :href="ticketEdit(item.id).url" variant="ghost" :size="'sm'"
+                                        aria-label="Edit ticket"
+                                        class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-green-700 dark:text-green-400">
+                                        <SquarePen class="w-3.5 h-3.5" />
+                                    </ModalLink>
+                                    <Button @click="deleteBySwal(ticketDelete({ ticket: item.id }).url, 'ticket')"
+                                        variant="ghost" size="sm" title="Delete ticket"
+                                        class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-red-600 dark:text-red-400">
+                                        <Trash2Icon class="w-3.5 h-3.5" />
                                     </Button>
-                                </Link>
-                                <ModalLink :href="ticketEdit(item.id).url" variant="edit" :size="'sm'">
-                                    <SquarePen class="w-4 h-4" />
-                                </ModalLink>
-                                <Button @click="deleteBySwal(ticketDelete({ ticket: item.id }).url, 'ticket')"
-                                    variant="delete" size="sm" title="Delete ticket">
-                                    <Trash2Icon class="w-4 h-4" />
-                                </Button>
+                                </div>
                             </TableCell>
                         </TableRow>
                     </TableBody>

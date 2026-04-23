@@ -1,25 +1,21 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import NoResults from '@/components/NoResults.vue';
+import Pagination from '@/components/Pagination.vue';
+import StatusBadge from '@/components/StatusBadge.vue';
+import { Button } from '@/components/ui/button';
 import {
     Table,
     TableBody,
     TableCell,
-    TableFooter,
     TableHead,
     TableHeader,
-    TableRow,
-} from '@/components/ui/table'
-import { Plus, Eye, SquarePen, Trash2Icon, Download } from 'lucide-vue-next';
+    TableRow
+} from '@/components/ui/table';
 import { deleteBySwal } from '@/composables/useSwal';
-import NoResults from '@/components/NoResults.vue';
-import Pagination from '@/components/Pagination.vue';
-import { show as invoiceShow } from '@/routes/admin/invoices';
-import { edit as invoiceEdit } from '@/routes/admin/invoices';
-import { destroy as invoiceDelete } from '@/routes/admin/invoices';
-import { download as invoiceDownload } from '@/routes/admin/invoices';
-import { Button } from '@/components/ui/button';
-import StatusBadge from '@/components/StatusBadge.vue';
+import { destroy as invoiceDelete, download as invoiceDownload, edit as invoiceEdit, show as invoiceShow } from '@/routes/admin/invoices';
 import type { PaginatedInvoices } from '@/types/invoice';
+import { Link } from '@inertiajs/vue3';
+import { Download, Eye, SquarePen, Trash2Icon } from 'lucide-vue-next';
 
 const props = withDefaults(
     defineProps<{
@@ -38,50 +34,63 @@ function downloadPdf(id: number) {
 
 <template>
     <div v-if="props.invoices && props.invoices.data.length > 0"
-        class="overflow-x-auto  mt-3 bg-white dark:bg-gray-900 rounded shadow">
+        class="overflow-x-auto  mt-3 rounded-xl border border-border bg-card">
         <Table>
             <TableHeader>
-                <TableRow>
-                    <TableHead>Invoice ID</TableHead>
-                    <TableHead v-if="props.showClientColumn">Client</TableHead>
-                    <TableHead>Project</TableHead>
-                    <TableHead>Issue Date</TableHead>
-                    <TableHead>Due Date</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead class="text-right">Actions</TableHead>
+                <TableRow class="border-b border-border hover:bg-transparent">
+                    <TableHead class="w-16 text-xs uppercase tracking-wide text-muted-foreground">ID</TableHead>
+                    <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Invoice ID</TableHead>
+                    <TableHead v-if="props.showClientColumn" class="text-xs uppercase tracking-wide text-muted-foreground">Client</TableHead>
+                    <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Project</TableHead>
+                    <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Issue Date</TableHead>
+                    <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Due Date</TableHead>
+                    <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Status</TableHead>
+                    <TableHead class="text-center text-xs uppercase tracking-wide text-muted-foreground w-28">Actions</TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
-                <TableRow v-for="item in props.invoices.data" :key="item.id">
-                    <TableCell>{{ item.inv_unique_id }}</TableCell>
-                    <TableCell v-if="props.showClientColumn">{{ item.client }}</TableCell>
-                    <TableCell>{{ item.project }}</TableCell>
-                    <TableCell>{{ item.issue_date }}</TableCell>
-                    <TableCell>{{ item.due_date }}</TableCell>
-                    <TableCell>
+                <TableRow v-for="item in props.invoices.data" :key="item.id" class="border-b border-border last:border-0 hover:bg-muted/50 transition-colors">
+                    <TableCell class="py-2">
+                        <span class="inline-flex items-center justify-center text-xs font-medium
+                                     bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300
+                                     rounded-md px-2  min-w-[16px]">
+                            {{ item.id }}
+                        </span>
+                    </TableCell>
+                    <TableCell class="py-2 font-medium text-foreground">{{ item.inv_unique_id }}</TableCell>
+                    <TableCell v-if="props.showClientColumn" class="py-2 text-sm text-muted-foreground">{{ item.client }}</TableCell>
+                    <TableCell class="py-2 text-sm text-muted-foreground">{{ item.project }}</TableCell>
+                    <TableCell class="py-2 text-sm text-muted-foreground">{{ item.issue_date }}</TableCell>
+                    <TableCell class="py-2 text-sm text-muted-foreground">{{ item.due_date }}</TableCell>
+                    <TableCell class="py-2">
                         <StatusBadge :status="item.status" />
                     </TableCell>
-                    <TableCell class="text-right flex gap-2 justify-end">
-
-                        <Link :href="invoiceShow(item.id).url">
-                            <Button variant="show" size="sm">
-                                <Eye class="w-4 h-4" />
+                    <TableCell class="py-2">
+                        <div class="flex gap-1.5 justify-end">
+                            <Link :href="invoiceShow(item.id).url">
+                                <Button variant="ghost" size="sm"
+                                    aria-label="View invoice"
+                                    class="w-8 h-8 p-0 rounded-lg border border-border bg-card hover:bg-muted transition-colors text-blue-600">
+                                    <Eye class="w-3.5 h-3.5" />
+                                </Button>
+                            </Link>
+                            <Button @click="downloadPdf(item.id)" variant="ghost" size="sm" title="Download Invoice"
+                                class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-purple-600 dark:text-purple-400">
+                                <Download class="w-3.5 h-3.5" />
                             </Button>
-                        </Link>
-                        <Button @click="downloadPdf(item.id)" variant="download" size="sm" title="Download Invoice">
-                            <Download class="w-4 h-4" />
-                        </Button>
-
-                        <Link :href="invoiceEdit(item.id).url">
-                            <Button variant="edit" size="sm">
-                                <SquarePen class="w-4 h-4" />
+                            <Link :href="invoiceEdit(item.id).url">
+                                <Button variant="ghost" size="sm"
+                                    aria-label="Edit invoice"
+                                    class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-green-700 dark:text-green-400">
+                                    <SquarePen class="w-3.5 h-3.5" />
+                                </Button>
+                            </Link>
+                            <Button @click="deleteBySwal(invoiceDelete({ invoice: item.id }).url, 'invoice')"
+                                variant="ghost" size="sm" title="Delete invoice"
+                                class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-red-600 dark:text-red-400">
+                                <Trash2Icon class="w-3.5 h-3.5" />
                             </Button>
-                        </Link>
-
-                        <Button @click="deleteBySwal(invoiceDelete({ invoice: item.id }).url, 'invoice')"
-                            variant="delete" size="sm" title="Delete invoice">
-                            <Trash2Icon class="w-4 h-4" />
-                        </Button>
+                        </div>
                     </TableCell>
                 </TableRow>
             </TableBody>
