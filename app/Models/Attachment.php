@@ -15,6 +15,11 @@ class Attachment extends Model
 
     protected $appends = ['url'];
 
+    protected $casts = [
+        'uploaded_at' => 'datetime',
+		'size' => 'integer',
+    ];
+
     public function attachable()
     {
         return $this->morphTo();
@@ -25,4 +30,9 @@ class Attachment extends Model
     {
         return asset('storage/' . $this->path);
     }
-}   
+
+    public function uploadedBy()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+}

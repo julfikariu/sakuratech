@@ -1,4 +1,4 @@
-<?php 
+<?php
 namespace App\Http\Controllers\Admin;
 
 use Inertia\Inertia;
@@ -11,6 +11,7 @@ use App\Http\Resources\ProjectResource;
 use App\Http\Requests\Admin\Project\ProjectRequest;
 use App\Http\Requests\Admin\Project\UploadFileRequest;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Resources\FileResource;
 
 class ProjectController extends Controller
 {
@@ -82,7 +83,7 @@ class ProjectController extends Controller
     public function edit(Project $project)
     {
         $clientId = request('client_id');
-        
+
         $clientsQuery = Client::query();
         if ($clientId) {
             $clientsQuery->where('id', $clientId);
@@ -96,7 +97,7 @@ class ProjectController extends Controller
         });
 
         $data = [
-            'id'        => $project->id,            
+            'id'        => $project->id,
             'title'     => $project->title,
             'client_id' => $project->client_id,
             'description' => $project->description,
@@ -114,7 +115,7 @@ class ProjectController extends Controller
     }
 
    public function update(ProjectRequest $request, Project $project)
-    {   
+    {
         $project->update([
             'title'       => $request->title,
             'client_id'   => $request->client_id,
@@ -135,7 +136,7 @@ class ProjectController extends Controller
     public function destroy(Project $project): RedirectResponse
     {
         $project->delete();
-        
+
         return redirect()->back()->with('flash', [
             'message' => 'Project deleted successfully!',
             'type' => 'success'
@@ -156,24 +157,12 @@ class ProjectController extends Controller
 
 
     public function files(Project $project)
-    {        
+    {
         $files = $project->attachments;
-
-        $allfiles = $files->map(function ($file) {
-            return [
-                'id'         => $file->id,
-                'name'       => $file->name,
-                'path'       => $file->path,
-                'size'       => $file->size,
-                'type'       => $file->type,
-                'uploaded_at'=> $file->uploaded_at,        
-                // 'preview'    => asset('storage/' . $file->path),
-            ];
-        });
 
         return Inertia::render('admin/projects/Files', [
             'project' => $project,
-            'files' => $allfiles,
+            'files' => FileResource::collection($files)->resolve(),
         ]);
     }
 
@@ -189,12 +178,11 @@ class ProjectController extends Controller
 
     public function uploadFile(UploadFileRequest $request, Project $project)
     {
-        
         if ($request->hasFile('files')) {
             $files = $request->file('files');
             $project->uploadFiles($files);
         }
-        
+
         return redirect()->route('admin.projects.files', $project->id)->with('flash', [
             'message' => 'Files uploaded successfully!',
             'type' => 'success'

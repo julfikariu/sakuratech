@@ -37,3 +37,13 @@ export interface PaginationLink {
     label: string
     active: boolean
 }
+
+export interface AppFile {
+    id: number;
+    name: string;
+    path: string;
+    size: string;
+    type: string;
+    uploaded_at: string;
+    uploaded_by: string;
+}

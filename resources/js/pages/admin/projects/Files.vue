@@ -10,6 +10,7 @@ import Modal from '@/components/Modal.vue';
 import { ref } from 'vue';
 import UploadFile from '@/components/files/UploadFile.vue';
 import FilesTable from '@/components/files/FilesTable.vue';
+import type { AppFile } from '@/types/models';
 
 
 interface Project {
@@ -19,7 +20,7 @@ interface Project {
 
 const props = defineProps<{
     project: Project;
-    files: any[];
+    files: AppFile[];
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -50,7 +51,7 @@ const addNewFile = () => {
 <template>
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="p-6">
-            			<div class="flex items-center justify-between mb-4">
+			<div class="flex items-center justify-between">
 				<!-- Left Side -->
 				<div class="flex items-center space-x-3">
 					<div class="flex items-center space-x-2">
@@ -58,22 +59,21 @@ const addNewFile = () => {
 					</div>
 				</div>
 
-				
+				<div>
+					<Button variant="save" class="w-25" @click="addNewFile">
+						<Plus class="w-4 h-4" /> Add New
+					</Button>
+				</div>
+
 			</div>
 
             <TabMenu :project_id="props.project.id" />
 
             <div class="">
-                <Card class="gap-1">
-                    <CardHeader>                       
-                        <Button variant="save" class="w-25" @click="addNewFile">
-                            <Plus class="w-4 h-4 mr-2" />
-                                Add New
-                        </Button>
-                    </CardHeader>
+                <Card class="gap-0">
 
-                    <CardContent class=" text-sm">
-                        <FilesTable :files="props.files" />                                                
+                    <CardContent class="text-sm">
+                        <FilesTable :files="props.files" />
                     </CardContent>
                 </Card>
             </div>

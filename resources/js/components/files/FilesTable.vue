@@ -22,13 +22,15 @@ const props = defineProps<{
 
 <template>
     <div v-if="props.files && props.files.length > 0"
-        class="overflow-x-auto  mt-3 bg-white dark:bg-gray-900 rounded shadow">
+        class="overflow-x-auto bg-white dark:bg-gray-900 rounded shadow">
         <Table>
             <TableHeader>
                 <TableRow>
                     <TableHead>Preview</TableHead>
                     <TableHead>File Name</TableHead>
-                    <TableHead>Date</TableHead>    
+					<TableHead>Uploaded By</TableHead>
+					<TableHead>Size</TableHead>
+                    <TableHead>Date</TableHead>
                     <TableHead class="text-right">Actions</TableHead>
                 </TableRow>
             </TableHeader>
@@ -38,11 +40,13 @@ const props = defineProps<{
                          <img :src="`/storage/${item.path}`" alt="" class="h-10 w-10 object-cover rounded" />
                     </TableCell>
                     <TableCell>{{ item.name }}</TableCell>
+					<TableCell>{{ item.uploaded_by }}</TableCell>
+					<TableCell>{{ item.size }}</TableCell>
                     <TableCell>{{ item.uploaded_at }}</TableCell>
-            
+
                     <TableCell class="text-right flex gap-2 justify-end">
 
-                    
+
                         <Button variant="download" size="sm" title="Download Invoice">
                             <Download class="w-4 h-4" />
                         </Button>

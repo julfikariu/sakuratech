@@ -23,6 +23,7 @@ const tabs = [
 	{ icon: SquarePen, label: 'Edit', route: edit_client },
     { icon: FolderOpen, label: 'Project', route: view_projects },
     { icon: FileText, label: 'Invoice', route: view_invoices },
+	 { icon: FolderOpen, label: 'Files', route: view_files },
     { icon: MessageSquareText, label: 'Notes', route: view_notes },
     { icon: RefreshCcw, label: 'Change Password', route: change_password },
 ];
