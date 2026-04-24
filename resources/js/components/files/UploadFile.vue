@@ -8,10 +8,12 @@ import FileUpload from '@/components/FileUpload.vue';
 import RequiredSign from '@/components/RequiredSign.vue';
 import { ref, watch } from 'vue';
 import { uploadFile as projectUploadFile } from '@/routes/admin/projects';
+import { uploadFile as clientUploadFile } from '@/routes/admin/clients';
 
 
 const props = defineProps<{
-    project_id: number;
+    project_id?: number;
+    client_id?: number;
 }>();
 
 const emit = defineEmits<{
@@ -26,13 +28,18 @@ watch(files, (newFiles) => {
 
 const form = useForm({
     user_id: '' as number | '',
-    project_id: props.project_id,
+    project_id: props.project_id ?? '',
+    client_id: props.client_id ?? '',
     files: [] as File[],
 });
 
 function submitForm() {
+    const url = props.project_id 
+        ? projectUploadFile.url(props.project_id) 
+        : clientUploadFile.url(props.client_id!);
+
     // Files are already attached to form (watch above). Use form.post with forceFormData
-    form.post(projectUploadFile.url(props.project_id), {
+    form.post(url, {
         forceFormData: true,
         onSuccess: () => {
             form.reset();

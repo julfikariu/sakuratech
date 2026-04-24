@@ -34,6 +34,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 	Route::get('clients/{client}/invoices', [ClientController::class, 'invoices'])->name('clients.invoices');
 	Route::get('clients/{client}/payments', [ClientController::class, 'payments'])->name('clients.payments');
 	Route::get('clients/{client}/notes', [ClientController::class, 'notes'])->name('clients.notes');
+	Route::get('clients/{client}/files', [ClientController::class, 'files'])->name('clients.files');
+	Route::post('clients/{client}/upload-file', [ClientController::class, 'uploadFile'])->name('clients.upload-file');
+	Route::delete('clients/delete-file/{attachment}', [ClientController::class, 'deleteFile'])->name('clients.delete-file');
 	Route::get('clients/{client}/change-password', [ClientController::class, 'changePasswordForm'])->name('clients.change-password.form');
 	Route::post('clients/{client}/change-password', [ClientController::class, 'changePassword'])->name('clients.change-password');
 

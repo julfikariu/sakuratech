@@ -229,4 +229,49 @@ class ClientController extends Controller
 			'type' => 'success'
 		]);
 	}
+
+	public function files(Client $client)
+	{
+		$files = $client->attachments;
+
+		return Inertia::render('admin/clients/Files', [
+			'client' => $client,
+			'files' => \App\Http\Resources\FileResource::collection($files)->resolve(),
+		]);
+	}
+
+	public function uploadFile(\App\Http\Requests\Admin\Project\UploadFileRequest $request, Client $client)
+	{
+		if ($request->hasFile('files')) {
+			$files = $request->file('files');
+			$client->uploadFiles($files);
+		}
+
+		return redirect()->route('admin.clients.files', $client->id)->with('flash', [
+			'message' => 'Files uploaded successfully!',
+			'type' => 'success'
+		]);
+	}
+
+	public function deleteFile($attachment): RedirectResponse
+	{
+		$file = \App\Models\Attachment::find($attachment);
+
+		if ($file) {
+			if ($file->path) {
+				\Illuminate\Support\Facades\Storage::disk('public')->delete($file->path);
+			}
+			$file->delete();
+
+			return redirect()->route('admin.clients.files', $file->attachable_id)->with('flash', [
+				'message' => 'File deleted successfully!',
+				'type' => 'success'
+			]);
+		}
+
+		return redirect()->back()->with('flash', [
+			'message' => 'File not found!',
+			'type' => 'error'
+		]);
+	}
 }

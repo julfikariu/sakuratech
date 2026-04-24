@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Separator } from '@/components/ui/separator';
 import { Link, usePage } from '@inertiajs/vue3';
 import { FileText, FolderOpen, RefreshCcw, User, SquarePen, MessageSquareText } from 'lucide-vue-next';
 
@@ -15,6 +14,7 @@ const view_details = '/admin/clients/' + props.client_id;
 const edit_client = '/admin/clients/' + props.client_id + '/edit';
 const view_projects = '/admin/clients/' + props.client_id + '/projects';
 const view_invoices = '/admin/clients/' + props.client_id + '/invoices';
+const view_files = '/admin/clients/' + props.client_id + '/files';
 const view_notes = '/admin/clients/' + props.client_id + '/notes';
 const change_password = '/admin/clients/' + props.client_id + '/change-password';
 
@@ -23,7 +23,7 @@ const tabs = [
 	{ icon: SquarePen, label: 'Edit', route: edit_client },
     { icon: FolderOpen, label: 'Project', route: view_projects },
     { icon: FileText, label: 'Invoice', route: view_invoices },
-	 { icon: FolderOpen, label: 'Files', route: view_files },
+	{ icon: FolderOpen, label: 'Files', route: view_files },
     { icon: MessageSquareText, label: 'Notes', route: view_notes },
     { icon: RefreshCcw, label: 'Change Password', route: change_password },
 ];

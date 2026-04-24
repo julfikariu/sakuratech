@@ -73,7 +73,7 @@ const addNewFile = () => {
                 <Card class="gap-0">
 
                     <CardContent class="text-sm">
-                        <FilesTable :files="props.files" />
+                        <FilesTable :files="props.files" type="project" />
                     </CardContent>
                 </Card>
             </div>
