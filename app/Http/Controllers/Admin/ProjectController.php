@@ -54,7 +54,7 @@ class ProjectController extends Controller
             'progress'    => $request->progress_info,
         ]);
 
-        return redirect()->route('admin.projects.index')->with('flash', [
+        return redirect()->back()->with('flash', [
             'message' => 'Project created successfully!',
             'type' => 'success'
         ]);
@@ -120,7 +120,7 @@ class ProjectController extends Controller
             'progress'    => $request->progress_info ? (int) $request->progress_info : 0,
         ]);
 
-        return redirect()->route('admin.projects.index')->with('flash', [
+        return redirect()->back()->with('flash', [
             'message' => 'Project updated successfully!',
             'type' => 'success'
         ]);
@@ -130,7 +130,7 @@ class ProjectController extends Controller
     {
         $project->delete();
         
-        return redirect()->route('admin.projects.index')->with('flash', [
+        return redirect()->back()->with('flash', [
             'message' => 'Project deleted successfully!',
             'type' => 'success'
         ]);
