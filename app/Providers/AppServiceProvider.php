@@ -26,5 +26,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(Ticket::class, TicketPolicy::class);
         Gate::policy(TicketReply::class, TicketReplyPolicy::class);
+
+        \Illuminate\Database\Eloquent\Relations\Relation::enforceMorphMap([
+            'client' => \App\Models\Client::class,
+            'project' => \App\Models\Project::class,
+        ]);
     }
 }

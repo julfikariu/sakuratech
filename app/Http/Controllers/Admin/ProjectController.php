@@ -177,6 +177,16 @@ class ProjectController extends Controller
         ]);
     }
 
+    public function notes(Project $project)
+    {
+        $notes = $project->notes()->with('user')->orderBy('created_at', 'desc')->get();
+
+        return Inertia::render('admin/projects/Notes', [
+            'project' => $project,
+            'notes' => \App\Http\Resources\NoteResource::collection($notes),
+        ]);
+    }
+
     public function uploadFile(UploadFileRequest $request, Project $project)
     {
         

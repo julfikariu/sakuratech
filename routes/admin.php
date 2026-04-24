@@ -33,14 +33,21 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 	Route::get('clients/{client}/projects', [ClientController::class, 'projects'])->name('clients.projects');
 	Route::get('clients/{client}/invoices', [ClientController::class, 'invoices'])->name('clients.invoices');
 	Route::get('clients/{client}/payments', [ClientController::class, 'payments'])->name('clients.payments');
+	Route::get('clients/{client}/notes', [ClientController::class, 'notes'])->name('clients.notes');
 	Route::get('clients/{client}/change-password', [ClientController::class, 'changePasswordForm'])->name('clients.change-password.form');
 	Route::post('clients/{client}/change-password', [ClientController::class, 'changePassword'])->name('clients.change-password');
 
 	// Manage Projects
 	Route::resource('projects', ProjectController::class)->names('projects');
 	Route::get('projects/{project}/files', [ProjectController::class, 'files'])->name('projects.files');
+	Route::get('projects/{project}/notes', [ProjectController::class, 'notes'])->name('projects.notes');
 	Route::post('projects/{project}/upload-file', [ProjectController::class, 'uploadFile'])->name('projects.upload-file');
 	Route::delete('projects/delete-file/{attachment}', [ProjectController::class, 'deleteFile'])->name('projects.delete-file');
+
+	// Note CRUD
+	Route::post('notes', [\App\Http\Controllers\Admin\NoteController::class, 'store'])->name('notes.store');
+	Route::put('notes/{note}', [\App\Http\Controllers\Admin\NoteController::class, 'update'])->name('notes.update');
+	Route::delete('notes/{note}', [\App\Http\Controllers\Admin\NoteController::class, 'destroy'])->name('notes.destroy');
 
 	// Manage Tickets
 	Route::resource('tickets', TicketController::class)->names('tickets');

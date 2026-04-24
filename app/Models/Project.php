@@ -49,4 +49,12 @@ class Project extends Model
     {
         return $this->hasManyThrough(Checklist::class, Task::class);
     }
+
+    /**
+     * Get all of the project's notes.
+     */
+    public function notes(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(Note::class, 'noteable');
+    }
 }

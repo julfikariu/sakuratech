@@ -56,6 +56,14 @@ class Client extends Model
 		return $this->hasMany(Payment::class);
 	}
 
+	/**
+	 * Get all of the client's notes.
+	 */
+	public function notes(): \Illuminate\Database\Eloquent\Relations\MorphMany
+	{
+		return $this->morphMany(Note::class, 'noteable');
+	}
+
 	public function scopeFiltered($query, array $filters)
 	{
 		if ($filters['q'] ?? false) {

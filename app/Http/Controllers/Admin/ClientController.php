@@ -191,6 +191,16 @@ class ClientController extends Controller
 		]);
 	}
 
+	public function notes(Client $client)
+	{
+		$notes = $client->notes()->with('user')->orderBy('created_at', 'desc')->get();
+
+		return Inertia::render('admin/clients/Notes', [
+			'client' => $client,
+			'notes' => \App\Http\Resources\NoteResource::collection($notes),
+		]);
+	}
+
 	public function changePasswordForm(Client $client)
 	{
 		$data = [
