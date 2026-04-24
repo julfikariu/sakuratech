@@ -81,8 +81,14 @@ class ProjectController extends Controller
 
     public function edit(Project $project)
     {
-    
-        $clients = Client::all()->map(function ($client) {
+        $clientId = request('client_id');
+        
+        $clientsQuery = Client::query();
+        if ($clientId) {
+            $clientsQuery->where('id', $clientId);
+        }
+
+        $clients = $clientsQuery->get()->map(function ($client) {
             return [
                 'id' => $client->id,
                 'company_name' => $client->company_name,

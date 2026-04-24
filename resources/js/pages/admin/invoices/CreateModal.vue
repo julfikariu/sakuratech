@@ -67,12 +67,13 @@ watch(() => form.client_id, (newClientId) => {
     } else {
         projects.value = [];
     }
-});
+}, { immediate: true });
 
 
 function submitForm() {
 
     form.post(invoiceStore.url(), {
+        preserveScroll: true,
         onSuccess: () => {
             form.reset();
             close();
@@ -92,7 +93,7 @@ function submitForm() {
                     <div class="flex items-center">
                         <Label class="w-1/8 justify-end mr-4">Client : </Label>
                         <div class="w-7/8">
-                            <Select v-model="form.client_id" name="client_id" >
+                            <Select v-model="form.client_id" name="client_id" :disabled="props.clients.length === 1">
                                 <SelectTrigger class="w-full">
                                     <SelectValue placeholder="Select client" />
                                 </SelectTrigger>
@@ -180,24 +181,22 @@ function submitForm() {
                     </div>
 
 
-                    <div class="flex items-center">
-                        <Label class="w-1/8 justify-end mr-4"></Label>
-                        <div class="flex gap-2 w-1/12">
-                            <Button type="submit"  variant="save" :disabled="form.processing">
-                                <LoaderCircle v-if="form.processing" class="w-4 h-4 animate-spin mr-2" />
-                                <Save v-else class="w-4 h-4" /> Create
-                            </Button>
-                            <Button type="button" class="cursor-pointer" variant="secondary"
-                                @click.prevent="close">
-                                <X class="w-4 h-4" />  Cancel
-                            </Button>
-                        </div>
-                    </div>
+				</div>
+			</form>
+		</div>
 
-                </div>
-            </form>
-        </div>
- </Modal>
+		<template #footer>
+			<div class="flex justify-between items-center w-full gap-2">
+				<Button type="button" @click="submitForm" variant="save" :disabled="form.processing">
+					<LoaderCircle v-if="form.processing" class="w-4 h-4 animate-spin mr-2" />
+					<Save v-else class="w-4 h-4" /> Save
+				</Button>
+				<Button type="button" class="cursor-pointer" variant="secondary" @click.prevent="close">
+					<X class="w-4 h-4" /> Cancel
+				</Button>
+			</div>
+		</template>
+	</Modal>
 
 
 </template>

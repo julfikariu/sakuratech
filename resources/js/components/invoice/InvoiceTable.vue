@@ -78,7 +78,7 @@ function downloadPdf(id: number) {
                                 class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-purple-600 dark:text-purple-400">
                                 <Download class="w-3.5 h-3.5" />
                             </Button>
-                            <Link :href="invoiceEdit(item.id).url">
+                            <Link :href="invoiceEdit(item.id).url + (props.showClientColumn ? '' : '?client_id=' + item.client_id)">
                                 <Button variant="ghost" size="sm"
                                     aria-label="Edit invoice"
                                     class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-green-700 dark:text-green-400">

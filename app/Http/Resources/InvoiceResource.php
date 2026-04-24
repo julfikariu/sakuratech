@@ -17,6 +17,7 @@ class InvoiceResource extends JsonResource
         return [
             'id'            => $this->id,
             'inv_unique_id' => $this->inv_unique_id,      
+            'client_id'     => $this->client_id,
             'client'        => $this->client?->company_name,
             'project'       => $this->project?->title,
             'invoice_id'    => $this->invoice_id,

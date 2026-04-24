@@ -56,7 +56,7 @@ class InvoiceController extends Controller
             'status'      => $request->status,
         ]);
 
-        return redirect()->route('admin.invoices.edit', $invoice->id)->with('flash', [
+        return redirect()->back()->with('flash', [
             'message' => 'Invoice created successfully!',
             'type' => 'success'
         ]);
@@ -88,7 +88,13 @@ class InvoiceController extends Controller
 
     public function edit(Invoice $invoice)
     {
-        $clients = Client::all()->map(function ($client) {
+        $clientId = request('client_id');
+        $clientsQuery = Client::query();
+        if ($clientId) {
+            $clientsQuery->where('id', $clientId);
+        }
+
+        $clients = $clientsQuery->get()->map(function ($client) {
             return [
                 'id' => $client->id,
                 'company_name' => $client->company_name,
@@ -171,7 +177,7 @@ class InvoiceController extends Controller
             $invoice->save();
         });
 
-        return redirect()->route('admin.invoices.index')->with('flash', [
+        return redirect()->back()->with('flash', [
             'message' => 'Invoice updated successfully!',
             'type' => 'success'
         ]);
@@ -182,7 +188,7 @@ class InvoiceController extends Controller
         $invoice->items()->delete();
         $invoice->delete();
 
-        return redirect()->route('admin.invoices.index')->with('flash', [
+        return redirect()->back()->with('flash', [
             'message' => 'Invoice deleted successfully!',
             'type' => 'success'
         ]);
