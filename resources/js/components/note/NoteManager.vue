@@ -79,7 +79,7 @@ const getInitials = (name: string) => {
             </Button>
         </div>
 
-        <div class="rounded-md border">
+        <div v-if="notes.length > 0" class="rounded-md border">
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -109,13 +109,13 @@ const getInitials = (name: string) => {
                                     class="w-8 h-8 p-0 rounded-lg border border-border bg-card hover:bg-muted transition-colors text-blue-600">
                                     <Eye class="w-3.5 h-3.5" />
                                 </Button>
-                                
+
                                 <Button @click="openEditForm(note)" variant="ghost" size="sm"
                                     aria-label="Edit note"
                                     class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-green-700 dark:text-green-400">
                                     <SquarePen class="w-3.5 h-3.5" />
                                 </Button>
-                                
+
                                 <Button @click="handleDelete(note.id)" variant="ghost" size="sm"
                                     aria-label="Delete note"
                                     class="w-8 h-8 p-0 rounded-lg border border-border hover:bg-muted text-red-600 dark:text-red-400">
@@ -124,29 +124,32 @@ const getInitials = (name: string) => {
                             </div>
                         </TableCell>
                     </TableRow>
-                    <TableRow v-if="notes.length === 0">
-                        <TableCell colspan="4" class="h-24 text-center text-muted-foreground">
-                            No notes found.
-                        </TableCell>
-                    </TableRow>
                 </TableBody>
             </Table>
         </div>
 
+		<div v-else>
+			<Card>
+				<CardContent class="flex items-center justify-center h-14 border rounded-md">
+					<span class="text-muted-foreground">No notes found.</span>
+				</CardContent>
+			</Card>
+		</div>
+
         <!-- Form Modal -->
-        <FormModal 
-            :show="isFormOpen" 
-            :noteable-id="props.noteableId" 
-            :noteable-type="props.noteableType" 
-            :editing-note="editingNote" 
+        <FormModal
+            :show="isFormOpen"
+            :noteable-id="props.noteableId"
+            :noteable-type="props.noteableType"
+            :editing-note="editingNote"
             @close="isFormOpen = false"
         />
 
         <!-- View Modal -->
-        <Modal 
-            :show="isViewModalOpen" 
-            :title="viewingNote?.title ?? 'Note Details'" 
-            :size="'md'" 
+        <Modal
+            :show="isViewModalOpen"
+            :title="viewingNote?.title ?? 'Note Details'"
+            :size="'md'"
             @close="isViewModalOpen = false"
         >
             <div class="py-4 whitespace-pre-wrap text-sm text-foreground">

@@ -7,6 +7,8 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { store as noteStore, update as noteUpdate } from '@/routes/admin/notes';
 import { watch } from 'vue';
+import TipTapEditor from '@/components/TipTapEditor.vue';
+import { X, Save, LoaderCircle } from 'lucide-vue-next';
 
 interface Note {
     id: number;
@@ -64,7 +66,7 @@ const submitForm = () => {
 </script>
 
 <template>
-    <Modal :show="show" :title="editingNote ? 'Edit Note' : 'Add New Note'" :size="'md'" @close="emit('close')">
+    <Modal :show="show" :title="editingNote ? 'Edit Note' : 'Add New Note'" :size="'lg'" @close="emit('close')">
         <form @submit.prevent="submitForm" class="space-y-4 py-4">
             <div class="space-y-2">
                 <Label for="title">Title</Label>
@@ -73,16 +75,19 @@ const submitForm = () => {
             </div>
             <div class="space-y-2">
                 <Label for="description">Description</Label>
-                <Textarea id="description" v-model="form.description" placeholder="Write your note here..." rows="5" :class="{ 'border-destructive': form.errors.description }" />
+				 <TipTapEditor v-model="form.description" :error="form.errors.description" />
                 <p v-if="form.errors.description" class="text-xs text-destructive">{{ form.errors.description }}</p>
             </div>
-            
-            <div class="flex justify-end gap-3 pt-4 border-t">
-                <Button type="button" variant="outline" @click="emit('close')">Cancel</Button>
-                <Button type="submit" :disabled="form.processing">
-                    {{ editingNote ? 'Update Note' : 'Save Note' }}
-                </Button>
-            </div>
         </form>
+		<template #footer>
+			<div class="flex justify-between w-full">
+				<Button type="button" variant="outline" @click="emit('close')"><X :class="{ 'animate-spin': form.processing }" />Cancel</Button>
+				<Button type="submit" :disabled="form.processing" @click="submitForm">
+					<LoaderCircle v-if="form.processing" class="animate-spin w-4 h-4" />
+					<Save v-else class="w-4 h-4" />
+					{{ editingNote ? 'Update Note' : 'Save Note' }}
+				</Button>
+			</div>
+		</template>
     </Modal>
 </template>

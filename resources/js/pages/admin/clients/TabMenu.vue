@@ -25,7 +25,7 @@ const tabs = [
     { icon: FileText, label: 'Invoice', route: view_invoices },
 	{ icon: FolderOpen, label: 'Files', route: view_files },
     { icon: MessageSquareText, label: 'Notes', route: view_notes },
-    { icon: RefreshCcw, label: 'Change Password', route: change_password },
+    { icon: RefreshCcw, label: 'Reset Password', route: change_password },
 ];
 
 const isTabActive = (tab: string) => {

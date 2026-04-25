@@ -11,12 +11,7 @@ import { ref } from 'vue';
 import UploadFile from '@/components/files/UploadFile.vue';
 import FilesTable from '@/components/files/FilesTable.vue';
 import type { AppFile } from '@/types/models';
-
-
-interface Project {
-    id: number;
-    name?: string;
-}
+import type { Project } from '@/types/models';
 
 const props = defineProps<{
     project: Project;
@@ -33,7 +28,7 @@ const breadcrumbs: BreadcrumbItem[] = [
         href: '/admin/projects',
     },
     {
-        title: props.project.name ?? `Project #${props.project.id}`,
+        title: props.project.title ?? `Project #${props.project.id}`,
         href: '',
     },
 ];
@@ -52,10 +47,11 @@ const addNewFile = () => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="p-6">
 			<div class="flex items-center justify-between">
+
 				<!-- Left Side -->
 				<div class="flex items-center space-x-3">
 					<div class="flex items-center space-x-2">
-						<h2 class="text-xl font-bold">{{ `Project - ${props.project.name ?? ('#' + props.project.id)}` }}</h2>
+						<h2 class="text-xl font-bold">{{ `Project - ${props.project.title}` }}</h2>
 					</div>
 				</div>
 
@@ -69,7 +65,7 @@ const addNewFile = () => {
 
             <TabMenu :project_id="props.project.id" />
 
-            <div class="">
+            <div class="space-y-6">
                 <Card class="gap-0">
 
                     <CardContent class="text-sm">

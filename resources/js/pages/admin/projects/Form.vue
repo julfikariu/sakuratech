@@ -3,19 +3,18 @@ import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import Input from '@/components/ui/input/Input.vue';
-import { Textarea } from '@/components/ui/textarea';
 import { useForm } from '@inertiajs/vue3';
-import { Bell, LoaderCircle, Mail, Save, X, Star, CalendarDays } from 'lucide-vue-next';
+import { LoaderCircle, Save, X, CalendarDays } from 'lucide-vue-next';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Modal from '@/components/Modal.vue';
 import { modal, close } from '@/composables/useModal';
 import { store as projectStore } from '@/routes/admin/projects';
 import { update as projectUpdate } from '@/routes/admin/projects';
-import { computed, ref, watch, onMounted } from 'vue';
-import { usePage } from '@inertiajs/vue3';
+import { ref } from 'vue';
 import RequiredSign from '@/components/RequiredSign.vue';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import DatePicker from '@/components/DatePicker.vue';
+import TipTapEditor from '@/components/TipTapEditor.vue';
 
 interface Client {
 	id: number;
@@ -146,14 +145,6 @@ function submitForm() {
 						</div>
 					</div>
 
-
-					<div class="flex items-start">
-						<Label class="w-1/8 justify-end mr-4">Description :</Label>
-						<div class="w-7/8">
-							<Textarea v-model="form.description" rows="4"></Textarea>
-							<InputError :message="form.errors.description" />
-						</div>
-					</div>
 					<div class="flex items-start">
 						<Label class="w-1/8 justify-end mr-4">Progress :</Label>
 						<div class="w-7/8">
@@ -184,6 +175,15 @@ function submitForm() {
 							<InputError :message="form.errors.status" />
 						</div>
 					</div>
+
+					<div class="flex items-start">
+						<Label class="w-1/8 justify-end mr-4">Description :</Label>
+						<div class="w-7/8">
+							<TipTapEditor v-model="form.description" :error="form.errors.description" />
+							<InputError :message="form.errors.description" />
+						</div>
+					</div>
+
 				</div>
 			</form>
 		</div>

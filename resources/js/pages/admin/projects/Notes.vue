@@ -35,7 +35,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 <template>
 	<AppLayout :breadcrumbs="breadcrumbs">
 		<div class="p-6">
-			<div class="flex items-center justify-between mb-4">
+			<div class="flex items-center justify-between">
 				<div class="flex items-center space-x-3">
 					<div class="flex items-center space-x-2">
 						<h2 class="text-xl font-bold">{{ `Project - ${props.project.title}` }}</h2>
@@ -45,11 +45,11 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 			<TabMenu :project_id="props.project.id" />
 
-			<div class="bg-card p-6 rounded-lg border shadow-sm mt-4">
-				<NoteManager 
-                    :noteable-id="props.project.id" 
-                    noteable-type="project" 
-                    :notes="props.notes.data" 
+			<div class="bg-card p-4 rounded-lg border shadow-sm">
+				<NoteManager
+                    :noteable-id="props.project.id"
+                    noteable-type="project"
+                    :notes="props.notes.data"
                 />
 			</div>
 		</div>

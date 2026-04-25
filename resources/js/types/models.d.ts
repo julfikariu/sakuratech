@@ -47,3 +47,14 @@ export interface AppFile {
     uploaded_at: string;
     uploaded_by: string;
 }
+
+export interface Project {
+	id: number,
+	client_id: number,
+	title: string,
+	description: string,
+	start_date: string,
+	deadline: string,
+	progress: number,
+	status: string,
+}
