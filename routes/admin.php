@@ -39,6 +39,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 	Route::delete('clients/delete-file/{attachment}', [ClientController::class, 'deleteFile'])->name('clients.delete-file');
 	Route::get('clients/{client}/change-password', [ClientController::class, 'changePasswordForm'])->name('clients.change-password.form');
 	Route::post('clients/{client}/change-password', [ClientController::class, 'changePassword'])->name('clients.change-password');
+	Route::get('clients/{client}/tickets', [ClientController::class, 'tickets'])->name('clients.tickets');
 
 	// Manage Projects
 	Route::resource('projects', ProjectController::class)->names('projects');
@@ -46,6 +47,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 	Route::get('projects/{project}/notes', [ProjectController::class, 'notes'])->name('projects.notes');
 	Route::post('projects/{project}/upload-file', [ProjectController::class, 'uploadFile'])->name('projects.upload-file');
 	Route::delete('projects/delete-file/{attachment}', [ProjectController::class, 'deleteFile'])->name('projects.delete-file');
+	Route::get('projects/{project}/tickets', [ProjectController::class, 'tickets'])->name('projects.tickets');
 
 	// Note CRUD
 	Route::post('notes', [\App\Http\Controllers\Admin\NoteController::class, 'store'])->name('notes.store');

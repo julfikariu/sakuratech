@@ -13,12 +13,14 @@ return new class extends Migration
     {
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
-            $table->unsignedBigInteger('assignee_id')->nullable();
+            $table->foreignId('client_id')->constrained('clients');
+            $table->foreignId('project_id')->nullable()->constrained('projects');
             $table->string('title');
-            $table->text('description')->nullable();
+            $table->longText('description')->nullable();
             $table->enum('priority', ['Low', 'Medium', 'High'])->default('Medium');
             $table->enum('status', ['Open', 'Pending', 'Closed'])->default('Open');
+            $table->foreignId('assigned_to')->nullable()->constrained('users');
+            $table->foreignId('created_by')->constrained('users');
             $table->timestamps();
         });
     }

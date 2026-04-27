@@ -17,11 +17,15 @@ class TicketReplyController extends Controller
     {
         // $this->authorize('view', $ticket);
 
-        TicketReply::create([
+        $reply = TicketReply::create([
             'ticket_id' => $ticket->id,
             'user_id' => auth()->id(),
             'message' => $request->message,
         ]);
+
+        if ($request->hasFile('attachments')) {
+            $reply->uploadFiles($request->file('attachments'));
+        }
 
         return redirect()->route('admin.tickets.show', $ticket->id)->with('flash', [
             'message' => 'Reply posted!',

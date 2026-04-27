@@ -57,4 +57,12 @@ class Project extends Model
     {
         return $this->morphMany(Note::class, 'noteable');
     }
+
+    /**
+     * Get all of the project's tickets.
+     */
+    public function tickets(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Ticket::class, 'project_id');
+    }
 }

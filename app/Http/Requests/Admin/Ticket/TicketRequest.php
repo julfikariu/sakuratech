@@ -16,9 +16,11 @@ class TicketRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'assignee_id' => ['nullable', 'exists:users,id'],
+            'assigned_to' => ['nullable', 'exists:users,id'],
             'priority' => ['required', 'in:Low,Medium,High'],
             'status' => ['required', 'in:Open,Pending,Closed'],
+            'client_id' => ['required', 'exists:clients,id'],
+            'project_id' => ['nullable', 'exists:projects,id'],
         ];
     }
 

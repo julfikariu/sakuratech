@@ -67,6 +67,14 @@ class Client extends Model
 		return $this->morphMany(Note::class, 'noteable');
 	}
 
+	/**
+	 * Get all of the client's tickets.
+	 */
+	public function tickets()
+	{
+		return $this->hasMany(Ticket::class, 'client_id');
+	}
+
 	public function scopeFiltered($query, array $filters)
 	{
 		if ($filters['q'] ?? false) {

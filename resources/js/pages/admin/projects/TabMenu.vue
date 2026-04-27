@@ -14,6 +14,7 @@ const view_details = '/admin/projects/' + props.project_id;
 const view_files = '/admin/projects/' + props.project_id + '/files';
 const view_tasks = '/admin/projects/' + props.project_id + '/tasks';
 const view_milestones = '/admin/projects/' + props.project_id + '/milestone';
+const view_tickets = '/admin/projects/' + props.project_id + '/tickets';
 const view_notes = '/admin/projects/' + props.project_id + '/notes';
 
 const tabs = [
@@ -21,6 +22,7 @@ const tabs = [
     { icon: FolderOpen, label: 'Files', route: view_files },
     { icon: FileText, label: 'Tasks', route: view_tasks },
     { icon: RefreshCcw, label: 'Milestones', route: view_milestones },
+	{ icon: MessageSquareText, label: 'Tickets', route: view_tickets },
     { icon: MessageSquareText, label: 'Notes', route: view_notes },
 ];
 

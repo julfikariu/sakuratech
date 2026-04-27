@@ -210,4 +210,21 @@ class ProjectController extends Controller
             'type' => 'error'
         ]);
     }
+
+    public function tickets(Project $project)
+    {
+        $tickets = $project->tickets()->with(['assignedTo', 'creator'])->orderBy('created_at', 'desc')->get();
+
+        return Inertia::render('admin/projects/Tickets', [
+            'project' => $project,
+            'tickets' => $tickets->map(fn($t) => [
+                'id' => $t->id,
+                'title' => $t->title,
+                'status' => $t->status,
+                'priority' => $t->priority,
+                'assignee_name' => $t->assignedTo?->name ?? 'Unassigned',
+                'created_at' => $t->created_at->format('d M Y'),
+            ]),
+        ]);
+    }
 }

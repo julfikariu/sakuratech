@@ -274,4 +274,21 @@ class ClientController extends Controller
 			'type' => 'error'
 		]);
 	}
+
+	public function tickets(Client $client)
+	{
+		$tickets = $client->tickets()->with(['assignedTo', 'creator'])->orderBy('created_at', 'desc')->get();
+
+		return Inertia::render('admin/clients/Tickets', [
+			'client' => $client,
+			'tickets' => $tickets->map(fn($t) => [
+                'id' => $t->id,
+                'title' => $t->title,
+                'status' => $t->status,
+                'priority' => $t->priority,
+                'assignee_name' => $t->assignedTo?->name ?? 'Unassigned',
+                'created_at' => $t->created_at->format('d M Y'),
+            ]),
+		]);
+	}
 }

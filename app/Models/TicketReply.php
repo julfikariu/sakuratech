@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class TicketReply extends Model
 {
-    use HasFactory;
+    use HasFactory, \App\Traits\HasAttachments;
 
     protected $table = 'ticket_replies';
 

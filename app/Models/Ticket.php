@@ -7,13 +7,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Ticket extends Model
 {
-    use HasFactory;
+    use HasFactory, \App\Traits\HasAttachments;
 
     protected $table = 'tickets';
 
     protected $fillable = [
-        'user_id',
-        'assignee_id',
+        'client_id',
+        'project_id',
+        'created_by',
+        'assigned_to',
         'title',
         'description',
         'priority',
@@ -33,14 +35,24 @@ class Ticket extends Model
         'updated_at' => 'datetime',
     ];
 
-    public function user()
+    public function client()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(Client::class, 'client_id');
     }
 
-    public function assignee()
+    public function project()
     {
-        return $this->belongsTo(User::class, 'assignee_id');
+        return $this->belongsTo(Project::class, 'project_id');
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function assignedTo()
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
     }
 
     public function replies()

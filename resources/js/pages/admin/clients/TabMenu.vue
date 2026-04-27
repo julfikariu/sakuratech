@@ -16,6 +16,7 @@ const view_projects = '/admin/clients/' + props.client_id + '/projects';
 const view_invoices = '/admin/clients/' + props.client_id + '/invoices';
 const view_files = '/admin/clients/' + props.client_id + '/files';
 const view_notes = '/admin/clients/' + props.client_id + '/notes';
+const view_tickets = '/admin/clients/' + props.client_id + '/tickets';
 const change_password = '/admin/clients/' + props.client_id + '/change-password';
 
 const tabs = [
@@ -24,6 +25,7 @@ const tabs = [
     { icon: FolderOpen, label: 'Project', route: view_projects },
     { icon: FileText, label: 'Invoice', route: view_invoices },
 	{ icon: FolderOpen, label: 'Files', route: view_files },
+	{ icon: MessageSquareText, label: 'Tickets', route: view_tickets },
     { icon: MessageSquareText, label: 'Notes', route: view_notes },
     { icon: RefreshCcw, label: 'Reset Password', route: change_password },
 ];
