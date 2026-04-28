@@ -12,7 +12,7 @@ use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TeamMemberController;
-
+use App\Http\Controllers\Admin\AttachmentController;
 
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 	// Resourceful routes for contacts (index, create, store, show, edit, update, destroy)
@@ -98,4 +98,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::get('general', [SettingController::class, 'general'])->name('general');
         Route::post('general', [SettingController::class, 'updateGeneral'])->name('general.update');
 	});
+
+	// General Attachment Deletion
+	Route::delete('attachments/{attachment}', [AttachmentController::class, 'destroy'])->name('attachments.destroy');
 });

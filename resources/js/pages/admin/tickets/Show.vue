@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import TipTapEditor from '@/components/TipTapEditor.vue';
 import FileUpload from '@/components/FileUpload.vue';
+import AttachmentPreview from '@/components/attachment/AttachmentPreview.vue';
 import {
     Loader2,
     MessageSquare,
@@ -168,17 +169,7 @@ const breadcrumbs = [
                             </CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <ul class="space-y-2">
-                                <li v-for="attachment in ticket.attachments" :key="attachment.id">
-                                    <a :href="attachment.url" target="_blank"
-                                        class="flex items-center gap-2 text-sm text-primary hover:underline group">
-                                        <div class="p-1.5 rounded border group-hover:bg-slate-50">
-                                            <Paperclip class="w-3 h-3" />
-                                        </div>
-                                        <span class="truncate max-w-[200px]">{{ attachment.name }}</span>
-                                    </a>
-                                </li>
-                            </ul>
+                            <AttachmentPreview :files="ticket.attachments" :show-delete="false" />
                         </CardContent>
                     </Card>
                 </div>
@@ -227,13 +218,7 @@ const breadcrumbs = [
                                     <div class="prose prose-sm dark:prose-invert max-w-none" v-html="reply.message"></div>
 
                                     <div v-if="reply.attachments?.length > 0" class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                        <div class="flex flex-wrap gap-2">
-                                            <a v-for="a in reply.attachments" :key="a.id" :href="a.url" target="_blank"
-                                                class="flex items-center gap-2 px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                                                <Paperclip class="w-3 h-3" />
-                                                <span>{{ a.name }}</span>
-                                            </a>
-                                        </div>
+                                        <AttachmentPreview :files="reply.attachments" :show-delete="false" />
                                     </div>
                                 </CardContent>
                             </Card>

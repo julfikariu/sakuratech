@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import InputError from '@/components/InputError.vue';
 import TipTapEditor from '@/components/TipTapEditor.vue';
 import FileUpload from '@/components/FileUpload.vue';
+import AttachmentPreview from '@/components/attachment/AttachmentPreview.vue';
 import { Loader2, Save, ArrowLeft } from 'lucide-vue-next';
 import {
     index as ticketIndex,
@@ -29,7 +30,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const projects = ref<{ id: number; name: string }[]>([]);
+const projects = ref<{ id: number; title: string }[]>([]);
 const loadingProjects = ref(false);
 
 const form = useForm({
@@ -43,8 +44,11 @@ const form = useForm({
     attachments: [] as File[],
 });
 
-watch(() => form.client_id, async (newClientId) => {
+watch(() => form.client_id, async (newClientId, oldClientId) => {
     if (newClientId) {
+        if (newClientId !== oldClientId) {
+            form.project_id = null;
+        }
         fetchProjects(newClientId);
     } else {
         projects.value = [];
@@ -140,7 +144,7 @@ const breadcrumbs = [
                                     <SelectContent>
                                         <SelectItem :value="null">None (Client Level)</SelectItem>
                                         <SelectItem v-for="project in projects" :key="project.id" :value="project.id">
-                                            {{ project.name }}
+                                            {{ project.title }}
                                         </SelectItem>
                                     </SelectContent>
                                 </Select>
@@ -217,6 +221,10 @@ const breadcrumbs = [
 
                             <div class="space-y-2">
                                 <Label>Attachments</Label>
+                                <div v-if="is_edit && ticket.attachments?.length > 0" class="mb-4">
+                                    <Label class="text-xs text-slate-500 mb-2 block">Existing Attachments</Label>
+                                    <AttachmentPreview :files="ticket.attachments" />
+                                </div>
                                 <FileUpload v-model:files="form.attachments" multiple />
                                 <InputError :message="form.errors.attachments" />
                             </div>

@@ -108,12 +108,12 @@ const breadcrumbs: BreadcrumbItem[] = [
 									<CardTitle class="text-sm font-medium">Recent Projects</CardTitle>
 								</div>
 							</div>
-							<Link :href="d">
+							<!-- <Link :href="d"> -->
 								<Button variant="outline" size="sm" class="h-7 text-xs gap-1.5 px-3">
 									View all
 									<ArrowRightIcon class="w-3 h-3" />
 								</Button>
-							</Link>
+							<!-- </Link> -->
 						</CardHeader>
 
 						<!-- Table -->

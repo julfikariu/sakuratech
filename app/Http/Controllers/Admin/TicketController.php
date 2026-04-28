@@ -115,7 +115,7 @@ class TicketController extends Controller
                 ],
                 'attachments' => $reply->attachments->map(fn($a) => [
                     'id' => $a->id,
-                    'name' => $a->file_name,
+                    'file_name' => $a->name,
                     'url' => \Illuminate\Support\Facades\Storage::url($a->path),
                 ]),
                 'created_at' => $reply->created_at->format('d M Y, h:i A'),
@@ -123,8 +123,8 @@ class TicketController extends Controller
             ]),
             'attachments' => $ticket->attachments->map(fn($a) => [
                 'id' => $a->id,
-                'name' => $a->file_name,
-                'url' => \Illuminate\Support\Facades\Storage::url($a->path),
+                'file_name' => $a->name,
+                'url' => $a->path,
             ]),
             'created_at' => $ticket->created_at->format('d M Y, h:i A'),
         ];
@@ -148,6 +148,11 @@ class TicketController extends Controller
             'assigned_to' => $ticket->assigned_to,
             'client_id' => $ticket->client_id,
             'project_id' => $ticket->project_id,
+            'attachments' => $ticket->attachments->map(fn($a) => [
+                'id' => $a->id,
+                'file_name' => $a->name,
+                'url' => $a->url,
+            ]),
         ];
 
         return Inertia::render('admin/tickets/Create', [

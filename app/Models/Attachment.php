@@ -28,7 +28,9 @@ class Attachment extends Model
     // Get full URL
     public function getUrlAttribute()
     {
-        return asset('storage/' . $this->path);
+		return file_exists(storage_path('app/public/' . $this->path))
+			? asset('storage/' . $this->path)
+			: asset('img/broken.png');
     }
 
     public function uploadedBy()
