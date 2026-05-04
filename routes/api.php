@@ -8,6 +8,8 @@ use App\Http\Controllers\Api\GeneralController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/password/email', [AuthController::class, 'forgotPassword']);
+Route::post('/password/reset', [AuthController::class, 'resetPassword']);
 
 Route::post('/contact/submit', [GeneralController::class, 'contactSubmit']);
 
@@ -17,6 +19,8 @@ Route::middleware('auth:sanctum')->group(function () {
 	Route::get('/user', function (Request $request) {
 		return $request->user();
 	});
+	Route::post('/user/update-profile', [AuthController::class, 'updateProfile']);
+	Route::post('/user/update-password', [AuthController::class, 'updatePassword']);
 
 	Route::get('/projects', [ProjectController::class, 'index']);
 	Route::get('/projects/{id}', [ProjectController::class, 'show']);

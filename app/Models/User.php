@@ -58,4 +58,16 @@ class User extends Authenticatable
 	{
 		return $this->hasOne(Client::class);
 	}
+
+	/**
+	 * Send the password reset notification.
+	 *
+	 * @param  string  $token
+	 * @return void
+	 */
+	public function sendPasswordResetNotification($token)
+	{
+		$url = config('app.frontend_url') . '/auth/reset-password?token=' . $token . '&email=' . $this->email;
+		$this->notify(new \Illuminate\Auth\Notifications\ResetPassword($url));
+	}
 }

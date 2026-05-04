@@ -4,8 +4,10 @@ namespace App\Services;
 
 use App\Models\User;
 use App\Models\Client;
+use App\Mail\WelcomeEmail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 
 class ClientService
 {
@@ -29,7 +31,7 @@ class ClientService
 				$user->assignRole('Client');
 			}
 
-			return Client::create([
+			$client = Client::create([
 				'user_id'      => $user->id,
 				'company_name' => $data['company_name'] ?? $data['name'],
 				'phone'        => $data['phone'] ?? null,
@@ -37,6 +39,15 @@ class ClientService
 				'website'      => $data['website'] ?? null,
 				'status'       => $data['status'] ?? 'Active',
 			]);
+
+			// Send welcome email
+			try {
+				Mail::to($user->email)->send(new WelcomeEmail($user));
+			} catch (\Exception $e) {
+				\Log::error('Failed to send welcome email: ' . $e->getMessage());
+			}
+
+			return $client;
 		});
 	}
 
