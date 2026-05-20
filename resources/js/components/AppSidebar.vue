@@ -17,6 +17,7 @@ import { index as contacts } from '@/routes/admin/contacts';
 import { index as invoices } from '@/routes/admin/invoices';
 import { index as payments } from '@/routes/admin/payments';
 import { index as permissions } from '@/routes/admin/permission';
+import { index as portfolios } from '@/routes/admin/portfolios';
 import { index as projects } from '@/routes/admin/projects';
 import { index as roles } from '@/routes/admin/role';
 import { index as tasks } from '@/routes/admin/tasks';
@@ -26,6 +27,7 @@ import { general } from '@/routes/admin/settings';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import {
+	Briefcase,
 	ContactRound,
 	Key,
 	LayoutGrid,
@@ -69,6 +71,11 @@ const mainNavItems: NavItem[] = [
 		title: 'Clients',
 		href: clients(),
 		icon: User,
+	},
+	{
+		title: 'Portfolios',
+		href: portfolios(),
+		icon: Briefcase,
 	},
 	{
 		title: 'Projects',

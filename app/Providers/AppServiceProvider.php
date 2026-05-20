@@ -2,12 +2,12 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\Gate;
 use App\Models\Ticket;
 use App\Models\TicketReply;
 use App\Policies\TicketPolicy;
 use App\Policies\TicketReplyPolicy;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -30,11 +30,12 @@ class AppServiceProvider extends ServiceProvider
         \Illuminate\Database\Eloquent\Relations\Relation::morphMap([
             'client' => \App\Models\Client::class,
             'project' => \App\Models\Project::class,
-			'user' => \App\Models\User::class,
-			'ticket' => \App\Models\Ticket::class,
-			'note' => \App\Models\Note::class,
-			'task' => \App\Models\Task::class,
-			'attachment' => \App\Models\Attachment::class,
+            'portfolio' => \App\Models\Portfolio::class,
+            'user' => \App\Models\User::class,
+            'ticket' => \App\Models\Ticket::class,
+            'note' => \App\Models\Note::class,
+            'task' => \App\Models\Task::class,
+            'attachment' => \App\Models\Attachment::class,
         ]);
     }
 }
