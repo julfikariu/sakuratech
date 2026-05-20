@@ -37,3 +37,11 @@ export interface User {
 }
 
 export type BreadcrumbItemType = BreadcrumbItem;
+
+export interface Attachment {
+    id: number;
+    file_name: string;
+    size: number | 0;
+    url: string;
+    download_url: string;
+}

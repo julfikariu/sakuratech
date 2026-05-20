@@ -62,7 +62,10 @@ const addTable = () => {
 </script>
 
 <template>
-  <div v-if="editor" class="flex flex-wrap items-center gap-1 p-1 bg-slate-50 border-b sticky top-0 z-10">
+  <div
+    v-if="editor"
+    class="flex flex-wrap items-center gap-1 p-1 bg-slate-50 border-b border-border sticky top-0 z-10 dark:bg-muted/80 dark:border-border text-foreground"
+  >
     <TooltipProvider :delay-duration="400">
       <!-- History -->
       <div class="flex items-center gap-1">
@@ -104,7 +107,12 @@ const addTable = () => {
       <!-- Headings -->
       <DropdownMenu>
         <DropdownMenuTrigger as-child>
-          <Button type="button" variant="ghost" size="sm" class="h-8 gap-2 px-2 hover:bg-slate-200">
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            class="h-8 gap-2 px-2 hover:bg-slate-200 dark:hover:bg-accent/80"
+          >
             <Type class="h-4 w-4" />
             <span class="text-xs font-medium">
               {{ editor.isActive('heading', { level: 1 }) ? 'H1' :
@@ -144,7 +152,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': editor.isActive('bold') }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': editor.isActive('bold') }"
               @click="editor.chain().focus().toggleBold().run()"
             >
               <Bold class="h-4 w-4" />
@@ -160,7 +168,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': editor.isActive('italic') }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': editor.isActive('italic') }"
               @click="editor.chain().focus().toggleItalic().run()"
             >
               <Italic class="h-4 w-4" />
@@ -176,7 +184,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': editor.isActive('underline') }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': editor.isActive('underline') }"
               @click="editor.chain().focus().toggleUnderline().run()"
             >
               <UnderlineIcon class="h-4 w-4" />
@@ -197,7 +205,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': editor.isActive({ textAlign: 'left' }) }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': editor.isActive({ textAlign: 'left' }) }"
               @click="editor.chain().focus().setTextAlign('left').run()"
             >
               <AlignLeft class="h-4 w-4" />
@@ -213,7 +221,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': editor.isActive({ textAlign: 'center' }) }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': editor.isActive({ textAlign: 'center' }) }"
               @click="editor.chain().focus().setTextAlign('center').run()"
             >
               <AlignCenter class="h-4 w-4" />
@@ -229,7 +237,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': editor.isActive({ textAlign: 'right' }) }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': editor.isActive({ textAlign: 'right' }) }"
               @click="editor.chain().focus().setTextAlign('right').run()"
             >
               <AlignRight class="h-4 w-4" />
@@ -245,7 +253,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': editor.isActive({ textAlign: 'justify' }) }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': editor.isActive({ textAlign: 'justify' }) }"
               @click="editor.chain().focus().setTextAlign('justify').run()"
             >
               <AlignJustify class="h-4 w-4" />
@@ -266,7 +274,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': editor.isActive('bulletList') }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': editor.isActive('bulletList') }"
               @click="editor.chain().focus().toggleBulletList().run()"
             >
               <List class="h-4 w-4" />
@@ -282,7 +290,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': editor.isActive('orderedList') }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': editor.isActive('orderedList') }"
               @click="editor.chain().focus().toggleOrderedList().run()"
             >
               <ListOrdered class="h-4 w-4" />
@@ -303,7 +311,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': editor.isActive('link') }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': editor.isActive('link') }"
               @click="emit('add-link')"
             >
               <LinkIcon class="h-4 w-4" />
@@ -319,7 +327,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': editor.isActive('table') }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': editor.isActive('table') }"
             >
               <TableIcon class="h-4 w-4" />
             </Button>
@@ -373,7 +381,7 @@ const addTable = () => {
               variant="ghost"
               size="icon"
               class="h-8 w-8"
-              :class="{ 'bg-slate-200 text-slate-900': isSourceMode }"
+              :class="{ 'bg-slate-200 text-slate-900 dark:bg-accent dark:text-accent-foreground': isSourceMode }"
               @click="emit('toggle-source')"
             >
               <Code class="h-4 w-4" />

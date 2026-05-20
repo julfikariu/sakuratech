@@ -18,6 +18,8 @@ interface Props {
   modelValue: string
   placeholder?: string
   maxLength?: number
+  /** Server validation message (e.g. Inertia form error) */
+  error?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -134,7 +136,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="tiptap-editor w-full border rounded-lg shadow-sm bg-white dark:bg-slate-950 flex flex-col transition-all focus-within:ring-1 focus-within:ring-ring focus-within:border-ring overflow-hidden">
+  <div
+    class="tiptap-editor w-full border rounded-lg shadow-sm bg-white dark:bg-slate-950 flex flex-col transition-all focus-within:ring-1 focus-within:ring-ring focus-within:border-ring overflow-hidden"
+    :class="{ 'ring-2 ring-destructive focus-within:ring-destructive border-destructive': props.error }"
+  >
     <EditorToolbar
       :editor="editor"
       :is-source-mode="isSourceMode"
@@ -194,6 +199,10 @@ onBeforeUnmount(() => {
   height: 0;
 }
 
+.dark .tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
+  color: hsl(var(--muted-foreground) / 0.65);
+}
+
 .tiptap-editor .ProseMirror table {
   border-collapse: collapse;
   margin: 0;
@@ -216,6 +225,19 @@ onBeforeUnmount(() => {
   background-color: #f8f9fa;
   font-weight: bold;
   text-align: left;
+}
+
+.dark .tiptap-editor .ProseMirror table td,
+.dark .tiptap-editor .ProseMirror table th {
+  border-color: hsl(var(--border));
+}
+
+.dark .tiptap-editor .ProseMirror table th {
+  background-color: hsl(var(--muted));
+}
+
+.dark .tiptap-editor .ProseMirror [data-type="horizontalRule"] {
+  border-top-color: hsl(var(--border));
 }
 
 .tiptap-editor .ProseMirror table .selectedCell:after {

@@ -19,6 +19,7 @@ import ModalLink from '@/components/ModalLink.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { deleteBySwal } from '@/composables/useSwal';
 import type { PaginatedPortfolios } from '@/types/portfolio';
+import AttachmentBadge from '@/components/attachment/AttachmentBadge.vue';
 
 const props = defineProps<{
     portfolios: PaginatedPortfolios | null;
@@ -35,7 +36,7 @@ const props = defineProps<{
                     <TableHead class="w-20 text-xs uppercase tracking-wide text-muted-foreground">Thumb</TableHead>
                     <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Title</TableHead>
                     <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Link</TableHead>
-                    <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Files</TableHead>
+                    <TableHead class="text-xs text-center uppercase tracking-wide text-muted-foreground">Files</TableHead>
                     <TableHead class="text-xs uppercase tracking-wide text-muted-foreground">Status</TableHead>
                     <TableHead class="text-center text-xs uppercase tracking-wide text-muted-foreground w-28">Actions</TableHead>
                 </TableRow>
@@ -77,7 +78,7 @@ const props = defineProps<{
                         <span v-else>—</span>
                     </TableCell>
                     <TableCell class="py-2 text-sm text-muted-foreground">
-                        {{ item.attachments_count ?? 0 }}
+                       <AttachmentBadge :count="item.attachments_count"/>
                     </TableCell>
                     <TableCell class="py-2">
                         <StatusBadge :status="item.status_label" />

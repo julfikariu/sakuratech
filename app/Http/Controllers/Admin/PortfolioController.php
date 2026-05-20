@@ -81,12 +81,15 @@ class PortfolioController extends Controller
                 'status_label' => $portfolio->status_label,
                 'created_at' => $portfolio->created_at?->format('d M Y, h:i A'),
                 'attachments' => $portfolio->attachments->map(function ($a) {
-                    $data = (new FileResource($a))->toArray(request());
-                    $data['url'] = $a->url;
-
-                    return $data;
-                }),
-            ],
+					return [
+						'id' => $a->id,
+						'file_name' => $a->name,
+						'size' => $a->size,
+						'url' => $a->url,
+						'download_url' => route('attachments.download', $a->id),
+					];
+				})->values()->all()
+			],
         ]);
     }
 

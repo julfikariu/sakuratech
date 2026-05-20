@@ -2,25 +2,15 @@
 import AppLayout from '@/layouts/AppLayout.vue';
 import { dashboard } from '@/routes';
 import { index as portfolioIndex } from '@/routes/admin/portfolios';
-import { type BreadcrumbItem } from '@/types';
+import { Attachment, type BreadcrumbItem } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { Briefcase, ExternalLink, FileTextIcon, LinkIcon } from 'lucide-vue-next';
 import type { Portfolio } from '@/types/portfolio';
+import AttachmentDetails from '@/components/attachment/AttachmentDetails.vue';
 
-interface PortfolioFile {
-    id: number;
-    name: string;
-    path: string;
-    size: string;
-    type: string;
-    uploaded_at: string;
-    uploaded_by: string;
-    url: string;
-}
-
-interface PortfolioDetails extends Portfolio {
-    attachments: PortfolioFile[];
+interface PortfolioDetails extends Omit<Portfolio, 'attachments'> {
+    attachments: Attachment[];
 }
 
 const props = defineProps<{
@@ -130,23 +120,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                     <CardTitle class="text-sm font-medium">Project Files</CardTitle>
                 </CardHeader>
                 <CardContent class="px-5 py-4">
-                    <ul class="space-y-2 text-sm">
-                        <li
-                            v-for="file in props.portfolio.attachments"
-                            :key="file.id"
-                            class="flex flex-col gap-1 rounded-md border border-border px-3 py-2 sm:flex-row sm:items-center sm:justify-between"
-                        >
-                            <a
-                                :href="file.url"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="font-medium text-primary hover:underline"
-                            >
-                                {{ file.name }}
-                            </a>
-                            <span class="text-xs text-muted-foreground">{{ file.size }} · {{ file.uploaded_at }}</span>
-                        </li>
-                    </ul>
+                    <AttachmentDetails :files="props.portfolio.attachments" :show-header="false" />
                 </CardContent>
             </Card>
         </div>

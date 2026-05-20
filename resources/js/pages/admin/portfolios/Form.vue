@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import Input from '@/components/ui/input/Input.vue';
 import { useForm } from '@inertiajs/vue3';
-import { LoaderCircle, Save, X, ImageIcon } from 'lucide-vue-next';
+import { LoaderCircle, Save, X } from 'lucide-vue-next';
 import Modal from '@/components/Modal.vue';
 import { modal, close } from '@/composables/useModal';
 import { store as portfolioStore } from '@/routes/admin/portfolios';
@@ -13,8 +13,12 @@ import RequiredSign from '@/components/RequiredSign.vue';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import TipTapEditor from '@/components/TipTapEditor.vue';
 import FileUpload from '@/components/FileUpload.vue';
+import SinglePhotoUpload from '@/components/SinglePhotoUpload.vue';
 import type { Portfolio, PortfolioAttachment } from '@/types/portfolio';
 import { ref } from 'vue';
+import AttachmentPreview from '@/components/attachment/AttachmentPreview.vue';
+import Swal from 'sweetalert2';
+import type { Attachment } from '@/types';
 
 interface Props {
     portfolio?: Portfolio | null;
@@ -23,11 +27,11 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const thumbPreview = ref<string | null>(props.portfolio?.thumb_url ?? null);
-const existingAttachments = ref<PortfolioAttachment[]>([...(props.portfolio?.attachments ?? [])]);
+const existingAttachments = ref<Attachment[]>([...(props.portfolio?.attachments ?? [])]);
 const removedAttachmentIds = ref<number[]>([]);
 
 const form = useForm({
+    _method: props.is_edit ? 'PUT' : 'POST',
     id: props.portfolio?.id || 0,
     title: props.portfolio?.title || '',
     description: props.portfolio?.description || '',
@@ -38,21 +42,21 @@ const form = useForm({
     removed_attachment_ids: [] as number[],
 });
 
-function onThumbChange(event: Event) {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
+async function markAttachmentRemoved(id: number) {
+    const result = await Swal.fire({
+        title: 'Are you sure?',
+        text: 'This will remove the attachment from the portfolio.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, remove it!',
+    });
 
-    if (!file) {
-        return;
+    if (result.isConfirmed) {
+        removedAttachmentIds.value.push(id);
+        existingAttachments.value = existingAttachments.value.filter((attachment) => attachment.id !== id);
     }
-
-    form.thumb = file;
-    thumbPreview.value = URL.createObjectURL(file);
-}
-
-function markAttachmentRemoved(id: number) {
-    removedAttachmentIds.value.push(id);
-    existingAttachments.value = existingAttachments.value.filter((attachment) => attachment.id !== id);
 }
 
 function submitForm() {
@@ -60,7 +64,6 @@ function submitForm() {
 
     const options = {
         preserveScroll: true,
-        forceFormData: true,
         onSuccess: () => {
             form.reset();
             close();
@@ -69,7 +72,7 @@ function submitForm() {
     };
 
     if (props.is_edit) {
-        form.put(portfolioUpdate(form.id).url, options);
+        form.post(portfolioUpdate(form.id).url, options);
     } else {
         form.post(portfolioStore.url(), options);
     }
@@ -107,18 +110,11 @@ function submitForm() {
                     <div class="flex items-start">
                         <Label class="w-1/8 justify-end mr-4">Thumbnail :</Label>
                         <div class="w-7/8 space-y-3">
-                            <img
-                                v-if="thumbPreview"
-                                :src="thumbPreview"
-                                alt="Thumbnail preview"
-                                class="h-24 w-36 rounded-md border border-border object-cover"
+                            <SinglePhotoUpload
+                                name="thumb"
+                                :photo-url="props.portfolio?.thumb_url"
+                                @update:file="(file) => (form.thumb = file)"
                             />
-                            <div
-                                class="flex items-center gap-2 rounded-md border border-dashed border-border px-3 py-2"
-                            >
-                                <ImageIcon class="h-4 w-4 text-muted-foreground" />
-                                <input type="file" accept="image/*" @change="onThumbChange" />
-                            </div>
                             <InputError :message="form.errors.thumb" />
                         </div>
                     </div>
@@ -153,24 +149,18 @@ function submitForm() {
                             <RequiredSign v-if="!props.is_edit" /> Project Files :
                         </Label>
                         <div class="w-7/8 space-y-3">
-                            <div v-if="props.is_edit && existingAttachments.length > 0" class="space-y-2">
-                                <Label class="block text-xs text-muted-foreground">Existing Files</Label>
-                                <ul class="space-y-1 text-sm">
-                                    <li
-                                        v-for="file in existingAttachments"
-                                        :key="file.id"
-                                        class="flex items-center justify-between rounded-md border border-border px-3 py-2"
-                                    >
-                                        <a :href="file.url" target="_blank" rel="noopener noreferrer" class="truncate text-primary hover:underline">
-                                            {{ file.file_name }}
-                                        </a>
-                                        <Button type="button" variant="ghost" size="sm" @click="markAttachmentRemoved(file.id)">
-                                            Remove
-                                        </Button>
-                                    </li>
-                                </ul>
-                            </div>
+
+							<div class="flex gap-2">
+							<AttachmentPreview
+								:files="existingAttachments"
+								:server-delete="false"
+								@remove="markAttachmentRemoved"
+							/>
+
                             <FileUpload v-model:files="form.attachments" multiple />
+							</div>
+
+
                             <InputError :message="form.errors.attachments" />
                         </div>
                     </div>
