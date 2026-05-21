@@ -32,10 +32,10 @@ function formatBytes(bytes: number): string {
 </script>
 
 <template>
-	<div v-if="attachments?.length" class="mt-6">
+	<div v-if="attachments?.length">
 		<!-- Header -->
 		<div class="flex items-center gap-2 mb-4">
-			<h3 class="font-bold text-gray-800 text-lg flex items-center gap-1">
+			<h3 class="font-bold text-gray-800 text-md flex items-center gap-1">
 				<Paperclip class="w-4 h-4 text-gray-600" />
 				Attachments
 			</h3>

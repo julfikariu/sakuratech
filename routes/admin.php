@@ -105,4 +105,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     // General Attachment Deletion
     Route::delete('attachments/{attachment}', [AttachmentController::class, 'destroy'])->name('attachments.destroy');
+
 });
+
+Route::get('/attachments/download/{attachment}', [AttachmentController::class, 'download'])->name('attachments.download')->middleware('auth');

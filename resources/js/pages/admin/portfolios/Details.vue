@@ -11,6 +11,7 @@ import AttachmentDetails from '@/components/attachment/AttachmentDetails.vue';
 
 interface PortfolioDetails extends Omit<Portfolio, 'attachments'> {
     attachments: Attachment[];
+	total_attachment_size: number | 0;
 }
 
 const props = defineProps<{
@@ -40,8 +41,8 @@ const breadcrumbs: BreadcrumbItem[] = [
                 <h2 class="text-xl font-bold">{{ `Portfolio - ${props.portfolio.title}` }}</h2>
             </div>
 
-            <Card class="overflow-hidden">
-                <CardHeader class="flex flex-row items-start justify-between gap-4 px-5 border-b border-border">
+            <Card class="overflow-hidden gap-2 py-4">
+                <CardHeader class="flex flex-row items-start justify-between gap-4 px-5 border-b border-border [.border-b]:pb-4">
                     <div class="flex items-center gap-3">
                         <div
                             class="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0"
@@ -61,8 +62,8 @@ const breadcrumbs: BreadcrumbItem[] = [
                 <CardContent class="p-0">
                     <dl class="divide-y divide-border text-sm">
                         <div v-if="props.portfolio.thumb_url" class="grid grid-cols-12 gap-4 px-5 py-3">
-                            <dt class="col-span-3 text-muted-foreground">Thumbnail</dt>
-                            <dd class="col-span-9">
+                            <dt class="col-span-2 text-muted-foreground">Thumbnail</dt>
+                            <dd class="col-span-10">
                                 <img
                                     :src="props.portfolio.thumb_url"
                                     :alt="props.portfolio.title"
@@ -72,10 +73,10 @@ const breadcrumbs: BreadcrumbItem[] = [
                         </div>
 
                         <div v-if="props.portfolio.link" class="grid grid-cols-12 gap-4 px-5 py-3">
-                            <dt class="col-span-3 flex items-center gap-2 text-muted-foreground">
+                            <dt class="col-span-2 flex items-center gap-2 text-muted-foreground">
                                 <LinkIcon class="w-3.5 h-3.5 shrink-0" /> Link
                             </dt>
-                            <dd class="col-span-9 font-medium text-foreground">
+                            <dd class="col-span-10 font-medium text-foreground">
                                 <a
                                     :href="props.portfolio.link"
                                     target="_blank"
@@ -89,8 +90,8 @@ const breadcrumbs: BreadcrumbItem[] = [
                         </div>
 
                         <div class="grid grid-cols-12 gap-4 px-5 py-3">
-                            <dt class="col-span-3 text-muted-foreground">Created</dt>
-                            <dd class="col-span-9 text-xs text-muted-foreground">
+                            <dt class="col-span-2 text-muted-foreground">Created</dt>
+                            <dd class="col-span-10 text-xs text-muted-foreground">
                                 {{ props.portfolio.created_at ?? '—' }}
                             </dd>
                         </div>
@@ -98,8 +99,8 @@ const breadcrumbs: BreadcrumbItem[] = [
                 </CardContent>
             </Card>
 
-            <Card v-if="props.portfolio.description" class="overflow-hidden">
-                <CardHeader class="flex flex-row items-center gap-3 px-5 border-b border-border">
+            <Card v-if="props.portfolio.description" class="overflow-hidden gap-3 py-3">
+                <CardHeader class="flex flex-row items-center gap-3 px-5 border-b border-border [.border-b]:pb-3">
                     <div
                         class="w-8 h-8 rounded-lg bg-muted border border-border flex items-center justify-center shrink-0"
                     >
@@ -115,12 +116,12 @@ const breadcrumbs: BreadcrumbItem[] = [
                 </CardContent>
             </Card>
 
-            <Card v-if="props.portfolio.attachments?.length" class="overflow-hidden">
-                <CardHeader class="px-5 border-b border-border">
-                    <CardTitle class="text-sm font-medium">Project Files</CardTitle>
-                </CardHeader>
-                <CardContent class="px-5 py-4">
-                    <AttachmentDetails :files="props.portfolio.attachments" :show-header="false" />
+            <Card v-if="props.portfolio.attachments?.length" class="overflow-hidden ">
+                <CardContent class="px-5">
+                     <AttachmentDetails
+						:attachments="props.portfolio.attachments"
+						:total-size="props.portfolio.total_attachment_size"
+					/>
                 </CardContent>
             </Card>
         </div>

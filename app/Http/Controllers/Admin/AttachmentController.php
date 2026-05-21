@@ -15,7 +15,7 @@ class AttachmentController extends Controller
             if ($attachment->path) {
                 Storage::disk('public')->delete($attachment->path);
             }
-            
+
             $attachment->delete();
 
             return response()->json([
@@ -29,4 +29,21 @@ class AttachmentController extends Controller
             ], 500);
         }
     }
+
+	/**
+	 * Summary of download
+	 * @param Attachment $attachment
+	 */
+	public function download(Attachment $attachment)
+	{
+
+		if ($attachment->path && Storage::disk('public')->exists($attachment->path)) {
+			return Storage::disk('public')->download($attachment->path, $attachment->name);
+		}
+
+		return redirect()->back()->with('flash', [
+			'message' => 'File not found',
+			'type' => 'error'
+		]);
+	}
 }

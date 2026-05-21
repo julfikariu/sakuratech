@@ -57,9 +57,9 @@ const breadcrumbs: BreadcrumbItem[] = [
             <TabMenu :client_id="props.client.id" />
 
             <div class="">
-                <Card class="overflow-hidden">
+                <Card class="overflow-hidden gap-2 py-4">
     <!-- Header with avatar -->
-    <CardHeader class="pb-4 border-b border-border">
+    <CardHeader class="pb-4 border-b border-border [.border-b]:pb-3">
         <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                 <span class="text-sm font-semibold text-primary">
@@ -77,32 +77,32 @@ const breadcrumbs: BreadcrumbItem[] = [
         <!-- Detail rows -->
         <dl class="divide-y divide-border text-sm">
 
-            <div class="grid grid-cols-5 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
+            <div class="grid grid-cols-8 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
                 <dt class="col-span-2 text-muted-foreground flex items-center gap-2">
                     <PhoneIcon class="w-3.5 h-3.5 shrink-0" />
                     Phone
                 </dt>
-                <dd class="col-span-3 font-medium text-foreground">
+                <dd class="col-span-6 font-medium text-foreground">
                     {{ props.client.phone ?? '—' }}
                 </dd>
             </div>
 
-            <div class="grid grid-cols-5 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
+            <div class="grid grid-cols-8 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
                 <dt class="col-span-2 text-muted-foreground flex items-center gap-2">
                     <MapPinIcon class="w-3.5 h-3.5 shrink-0" />
                     Address
                 </dt>
-                <dd class="col-span-3 font-medium text-foreground">
+                <dd class="col-span-6 font-medium text-foreground">
                     {{ props.client.address ?? '—' }}
                 </dd>
             </div>
 
-            <div class="grid grid-cols-5 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
+            <div class="grid grid-cols-8 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
                 <dt class="col-span-2 text-muted-foreground flex items-center gap-2">
                     <GlobeIcon class="w-3.5 h-3.5 shrink-0" />
                     Website
                 </dt>
-                <dd class="col-span-3">
+                <dd class="col-span-6">
                     <a
                         v-if="props.client.website"
                         :href="props.client.website"
@@ -114,22 +114,22 @@ const breadcrumbs: BreadcrumbItem[] = [
                 </dd>
             </div>
 
-            <div class="grid grid-cols-5 gap-2 px-5 py-3 items-center hover:bg-muted/40 transition-colors">
+            <div class="grid grid-cols-8 gap-2 px-5 py-3 items-center hover:bg-muted/40 transition-colors">
                 <dt class="col-span-2 text-muted-foreground flex items-center gap-2">
                     <ActivityIcon class="w-3.5 h-3.5 shrink-0" />
                     Status
                 </dt>
-                <dd class="col-span-3">
+                <dd class="col-span-6">
                     <StatusBadge :status="props.client.status ?? '—'" />
                 </dd>
             </div>
 
-            <div class="grid grid-cols-5 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
+            <div class="grid grid-cols-8 gap-2 px-5 py-3 hover:bg-muted/40 transition-colors">
                 <dt class="col-span-2 text-muted-foreground flex items-center gap-2">
                     <CalendarIcon class="w-3.5 h-3.5 shrink-0" />
                     Created At
                 </dt>
-                <dd class="col-span-3 font-medium text-foreground">
+                <dd class="col-span-6 font-medium text-foreground">
                     {{ props.client.created_at ?? '—' }}
                 </dd>
             </div>

@@ -88,7 +88,8 @@ class PortfolioController extends Controller
 						'url' => $a->url,
 						'download_url' => route('attachments.download', $a->id),
 					];
-				})->values()->all()
+				})->values()->all(),
+				'total_attachment_size' => $portfolio->attachments->sum('size'),
 			],
         ]);
     }
