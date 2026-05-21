@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\PortfolioController;
+use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SettingController;
@@ -44,6 +45,12 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     // Manage Portfolios
     Route::resource('portfolios', PortfolioController::class)->names('portfolios');
+
+    // Manage Services
+    Route::resource('services', ServiceController::class)->names('services');
+    Route::post('services/{service}/toggle-status', [ServiceController::class, 'toggleStatus'])->name('services.toggle-status');
+    Route::post('services/{service}/toggle-featured', [ServiceController::class, 'toggleFeatured'])->name('services.toggle-featured');
+    Route::post('services/reorder', [ServiceController::class, 'reorder'])->name('services.reorder');
 
     // Manage Projects
     Route::resource('projects', ProjectController::class)->names('projects');
