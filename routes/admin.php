@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AttachmentController;
 use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\InvoiceController;
+use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\PortfolioController;
@@ -45,6 +46,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     // Manage Portfolios
     Route::resource('portfolios', PortfolioController::class)->names('portfolios');
+
+    // Manage Leads
+    Route::resource('leads', LeadController::class)->names('leads');
 
     // Manage Services
     Route::resource('services', ServiceController::class)->names('services');

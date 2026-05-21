@@ -15,6 +15,7 @@ import { dashboard } from "@/routes";
 import { index as clients } from '@/routes/admin/clients';
 import { index as contacts } from '@/routes/admin/contacts';
 import { index as invoices } from '@/routes/admin/invoices';
+import { index as leads } from '@/routes/admin/leads';
 import { index as payments } from '@/routes/admin/payments';
 import { index as permissions } from '@/routes/admin/permission';
 import { index as portfolios } from '@/routes/admin/portfolios';
@@ -34,6 +35,7 @@ import {
 	Key,
 	LayoutGrid,
 	ListChecks,
+	Mail,
 	Receipt,
 	SquareKanban,
 	Settings,
@@ -73,6 +75,11 @@ const mainNavItems: NavItem[] = [
 		title: 'Clients',
 		href: clients(),
 		icon: User,
+	},
+	{
+		title: 'Leads',
+		href: leads(),
+		icon: Mail,
 	},
 	{
 		title: 'Portfolios',
