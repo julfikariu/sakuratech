@@ -13,11 +13,15 @@ use App\Http\Resources\InvoiceResource;
 use App\Http\Requests\Admin\Invoice\InvoiceRequest;
 use Illuminate\Support\Facades\DB;
 use App\Http\Requests\Admin\Invoice\InvoiceUpdateRequest;
+use Illuminate\Support\Facades\Gate;
 
 class InvoiceController extends Controller
 {
     public function index()
     {
+
+		Gate::authorize('Invoice List');
+
         $paginator = Invoice::paginate(10)->withQueryString();
 
         $invoices = $paginator->through(

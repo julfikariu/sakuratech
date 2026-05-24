@@ -7,6 +7,8 @@ import { create as projectCreate } from '@/routes/admin/projects';
 import ModalLink from '@/components/ModalLink.vue';
 import ProjectTable from '@/components/projects/ProjectTable.vue';
 import type { PaginatedProjects } from '@/types/project';
+import { hasPermission } from '@/composables/useHasPermission';
+const { can } = hasPermission();
 
 interface Flash {
     message?: string;
@@ -45,9 +47,9 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 				<!-- Right Side -->
 				<div>
-					<ModalLink  :href="projectCreate().url" :variant="'save'" title="Create New Project">                   
-                    <Plus /> Add New                
-                </ModalLink>
+					<ModalLink  :href="projectCreate().url" :variant="'save'" title="Create New Project" v-if="can('Project Create')">
+						<Plus /> Add New
+					</ModalLink>
 				</div>
 			</div>
 

@@ -70,8 +70,24 @@ class PermissionsTableSeeder extends Seeder
             ['name'=>'Invoice Edit','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
             ['name'=>'Invoice Delete','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
 
+            ['name'=>'Portfolio List','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+            ['name'=>'Portfolio Create','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+            ['name'=>'Portfolio Edit','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+            ['name'=>'Portfolio Delete','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
 
-          
+			['name'=>'Lead List','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+			['name'=>'Lead Create','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+			['name'=>'Lead Edit','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+			['name'=>'Lead Delete','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+
+			['name'=>'Service List','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+			['name'=>'Service Create','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+			['name'=>'Service Edit','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+			['name'=>'Service Delete','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+
+			['name'=>'Settings List','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+			['name'=>'Settings Edit','guard_name'=>'web','created_at'=>now(),'updated_at'=>now()],
+
         ];
 
         Permission::insert($permissions);

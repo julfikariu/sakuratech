@@ -15,18 +15,22 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::create([
-            'name' => 'Super Admin',
-            'email' => 'superadmin@gmail.com',
-            'password' => bcrypt('12345678'),
-        ]);
+        $user = User::firstOrCreate(
+            ['email' => 'superadmin@gmail.com'],
+            [
+                'name' => 'Super Admin',
+                'password' => bcrypt('12345678'),
+            ]
+        );
 
         $this->call([
-            ContactSeeder::class,
 			RolesTableSeeder::class,
 			PermissionsTableSeeder::class,
 			AllPermissionsToAdminSeeder::class,
-            TicketSeeder::class,
+            // TicketSeeder::class,
         ]);
+
+        // Assign Super Admin role to the first user
+        $user->assignRole('Super Admin');
     }
 }

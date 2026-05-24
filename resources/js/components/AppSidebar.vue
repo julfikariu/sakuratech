@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
-
 import {
 	Sidebar,
 	SidebarContent,
@@ -28,6 +27,8 @@ import { index as tickets } from '@/routes/admin/tickets';
 import { general } from '@/routes/admin/settings';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
+import { hasPermission } from '@/composables/useHasPermission';
+import { computed } from 'vue';
 import {
 	Briefcase,
 	ConciergeBell,
@@ -44,6 +45,7 @@ import {
 	WalletCards
 } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
+const { can } = hasPermission();
 
 const mainNavItems: NavItem[] = [
 	{
@@ -52,76 +54,100 @@ const mainNavItems: NavItem[] = [
 		icon: LayoutGrid,
 	},
 	{
+		title: 'Leads',
+		href: leads(),
+		icon: Mail,
+		permission: 'Lead List',
+	},
+	{
 		title: 'Contacts',
 		href: contacts(),
 		icon: ContactRound,
+		permission: 'Contact List',
 	},
 	{
 		title: 'Team Members',
 		href: teamMembers(),
 		icon: Users,
+		permission: 'User List',
 	},
 	{
 		title: 'Roles',
 		href: roles(),
 		icon: ListChecks,
+		permission: 'Role List',
 	},
 	{
 		title: 'Permissions',
 		href: permissions(),
 		icon: Key,
+		permission: 'Permission List',
 	},
 	{
 		title: 'Clients',
 		href: clients(),
 		icon: User,
-	},
-	{
-		title: 'Leads',
-		href: leads(),
-		icon: Mail,
+		permission: 'Client List',
 	},
 	{
 		title: 'Portfolios',
 		href: portfolios(),
 		icon: Briefcase,
+		permission: 'Portfolio List',
 	},
 	{
 		title: 'Services',
 		href: services(),
 		icon: ConciergeBell,
+		permission: 'Service List',
 	},
 	{
 		title: 'Projects',
 		href: projects(),
 		icon: SquareKanban,
+		permission: 'Project List',
 	},
 	{
 		title: 'Tasks',
 		href: tasks(),
 		icon: ListChecks,
+		permission: 'Task List',
 	},
 	{
 		title: 'Tickets',
 		href: tickets(),
 		icon: SquareKanban,
+		permission: 'Ticket List',
 	},
 	{
 		title: 'Invoices',
 		href: invoices(),
 		icon: Receipt,
+		permission: 'Invoice List',
 	},
 	{
 		title: 'Payments',
 		href: payments(),
 		icon: WalletCards,
+		permission: 'Payment List',
 	},
 	{
 		title: 'Settings',
 		href: general(),
 		icon: Settings,
+		permission: 'Settings',
 	},
 ];
+
+const filteredNavItems = computed(() => {
+	return mainNavItems.filter(item => {
+		if (!item.permission) return true;
+		if (Array.isArray(item.permission)) {
+			return item.permission.some(p => can(p));
+		}
+		return can(item.permission);
+	});
+});
 
 const footerNavItems: NavItem[] = [
 
@@ -143,7 +169,7 @@ const footerNavItems: NavItem[] = [
 		</SidebarHeader>
 
 		<SidebarContent>
-			<NavMain :items="mainNavItems" />
+			<NavMain :items="filteredNavItems" />
 		</SidebarContent>
 
 		<SidebarFooter>

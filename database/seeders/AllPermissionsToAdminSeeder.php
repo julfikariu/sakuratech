@@ -10,14 +10,6 @@ class AllPermissionsToAdminSeeder extends Seeder
 {
     public function run()
     {
-        // Find role ID 1
-        $role = Role::find(1);
-
-        if (!$role) {
-            $this->command->warn("Role ID 1 not found!");
-            return;
-        }
-
         // Get all permissions
         $permissions = Permission::all();
 
@@ -26,9 +18,22 @@ class AllPermissionsToAdminSeeder extends Seeder
             return;
         }
 
-        // Assign all permissions to the role
-        $role->syncPermissions($permissions);
+        // Assign all permissions to Super Admin
+        $superAdmin = Role::where('name', 'Super Admin')->first();
+        if ($superAdmin) {
+            $superAdmin->syncPermissions($permissions);
+            $this->command->info("All permissions assigned to Super Admin role successfully!");
+        } else {
+            $this->command->warn("Super Admin role not found!");
+        }
 
-        $this->command->info("All permissions assigned to Role ID 1 successfully!");
+        // Assign all permissions to Admin
+        $admin = Role::where('name', 'Admin')->first();
+        if ($admin) {
+            $admin->syncPermissions($permissions);
+            $this->command->info("All permissions assigned to Admin role successfully!");
+        } else {
+            $this->command->warn("Admin role not found!");
+        }
     }
 }
