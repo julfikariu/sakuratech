@@ -24,13 +24,13 @@ class LeadRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255'],
+            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'email' => ['sometimes', 'required', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:20'],
             'subject' => ['nullable', 'string', 'max:255'],
-            'message' => ['required', 'string'],
+            'message' => ['sometimes', 'required', 'string'],
             'service_id' => ['nullable', 'exists:services,id'],
-            'source' => ['required', 'string', 'max:50'],
+            'source' => ['sometimes', 'required', 'string', 'max:50'],
             'status' => ['required', Rule::in(array_keys(Lead::STATUSES))],
             'notes' => ['nullable', 'string'],
         ];

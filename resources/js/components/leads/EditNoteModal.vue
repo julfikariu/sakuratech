@@ -13,7 +13,7 @@ import { update as leadUpdate } from '@/routes/admin/leads';
 import type { Lead } from '@/types/lead';
 import { router } from '@inertiajs/vue3';
 import { SquarePen } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 interface Props {
     lead: Lead;
@@ -34,6 +34,12 @@ const isOpen = ref(false);
 const notes = ref(props.lead.notes || '');
 const status = ref(props.lead.status);
 const isLoading = ref(false);
+
+// Update local state when prop changes
+watch(() => props.lead, (newLead) => {
+    notes.value = newLead.notes || '';
+    status.value = newLead.status;
+}, { deep: true });
 
 const handleSubmit = () => {
     isLoading.value = true;
