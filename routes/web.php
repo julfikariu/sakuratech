@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\DashboardController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::post('/contact', [HomeController::class, 'contactStore'])->name('contact.store');
 
 Route::get('/service', [HomeController::class, 'service'])->name('service');
 Route::get('/service/{slug}', [HomeController::class, 'serviceDetails'])->name('service.details');

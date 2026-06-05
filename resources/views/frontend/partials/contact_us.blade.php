@@ -61,28 +61,71 @@
 			<!-- Contact Form (Right) -->
 			<div class="lg:col-span-7" data-aos="fade-left">
 				<div class="bg-white dark:bg-slate-900 rounded-3xl p-8 md:p-10 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
-					<form id="contactForm" action="#" method="POST" class="space-y-6">
+					<form id="contactForm" action="{{ route('contact.store') }}" method="POST" class="space-y-6">
+						@csrf
 						<h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-8">Send a Message</h3>
 						
+						@if(session('success'))
+							<div class="text-sm font-semibold p-4 rounded-xl border border-green-200 bg-green-50 text-green-700 dark:bg-green-900/30 dark:border-green-800 dark:text-green-400">
+								{{ session('success') }}
+							</div>
+						@endif
+
 						<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 							<div class="space-y-2">
 								<label for="name" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Full Name</label>
-								<input type="text" id="name" name="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all">
+								<input type="text" id="name" name="name" value="{{ old('name') }}" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all">
+								@error('name')
+									<span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+								@enderror
 							</div>
 							<div class="space-y-2">
 								<label for="email" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Email Address</label>
-								<input type="email" id="email" name="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all">
+								<input type="email" id="email" name="email" value="{{ old('email') }}" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all">
+								@error('email')
+									<span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+								@enderror
+							</div>
+						</div>
+
+						<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+							<div class="space-y-2">
+								<label for="phone" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Phone Number</label>
+								<input type="tel" id="phone" name="phone" value="{{ old('phone') }}" placeholder="+880 1234 567 890" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all">
+								@error('phone')
+									<span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+								@enderror
+							</div>
+							<div class="space-y-2">
+								<label for="service_id" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Service</label>
+								<select id="service_id" name="service_id" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all appearance-none">
+									<option value="">Select a service</option>
+									@if(isset($services))
+										@foreach($services as $service)
+											<option value="{{ $service->id }}" {{ old('service_id') == $service->id ? 'selected' : '' }}>{{ $service->title }}</option>
+										@endforeach
+									@endif
+								</select>
+								@error('service_id')
+									<span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+								@enderror
 							</div>
 						</div>
 
 						<div class="space-y-2">
 							<label for="subject" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Project Subject</label>
-							<input type="text" id="subject" name="subject" required placeholder="E.g., New eCommerce Platform" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all">
+							<input type="text" id="subject" name="subject" value="{{ old('subject') }}" placeholder="E.g., New eCommerce Platform" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all">
+							@error('subject')
+								<span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+							@enderror
 						</div>
 
 						<div class="space-y-2">
 							<label for="message" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Project Details</label>
-							<textarea id="message" name="message" rows="5" required placeholder="Tell us about your project requirements, timeline, and budget..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all resize-none"></textarea>
+							<textarea id="message" name="message" rows="5" required placeholder="Tell us about your project requirements, timeline, and budget..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all resize-none">{{ old('message') }}</textarea>
+							@error('message')
+								<span class="text-red-500 text-xs mt-1">{{ $message }}</span>
+							@enderror
 						</div>
 
 						<!-- Form status message -->

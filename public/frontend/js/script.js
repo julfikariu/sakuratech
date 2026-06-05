@@ -151,38 +151,21 @@
 
 
     // ── Contact Form Handler ───────────────────────────────────
-    const form        = document.getElementById('contactForm');
-    const formMessage = document.getElementById('formMessage');
+    const form = document.getElementById('contactForm');
 
-    if (form && formMessage) {
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
+    if (form) {
+        form.addEventListener('submit', () => {
             const btn = form.querySelector('button[type="submit"]');
-            const original = btn.textContent;
-            btn.disabled = true;
-            btn.style.opacity = '0.5';
-            btn.style.cursor  = 'not-allowed';
-            btn.textContent   = 'Sending...';
-
-            try {
-                await new Promise(r => setTimeout(r, 1200));
-                form.reset();
-                formMessage.textContent = 'Thank you! Your message has been sent successfully.';
-                formMessage.classList.remove('hidden');
-                formMessage.style.backgroundColor = 'rgba(16,185,129,0.1)';
-                formMessage.style.color           = '#10b981';
-            } catch (_) {
-                formMessage.textContent = 'Sorry, there was an error. Please try again.';
-                formMessage.classList.remove('hidden');
-                formMessage.style.backgroundColor = 'rgba(244,63,94,0.1)';
-                formMessage.style.color           = '#f43f5e';
-            } finally {
-                btn.disabled      = false;
-                btn.style.opacity = '';
-                btn.style.cursor  = '';
-                btn.textContent   = original;
-                setTimeout(() => formMessage.classList.add('hidden'), 4000);
+            if (btn) {
+                // Change text and style immediately
+                btn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin ml-2"></i>';
+                btn.style.opacity = '0.7';
+                btn.style.cursor  = 'not-allowed';
+                
+                // Defer disabling the button slightly to ensure the form data is still submitted
+                setTimeout(() => {
+                    btn.disabled = true;
+                }, 10);
             }
         });
     }

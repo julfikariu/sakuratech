@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Portfolio;
 use App\Models\Service;
 use Illuminate\Http\Request;
+use App\Models\Lead;
+use Illuminate\Support\Facades\Mail;
 
 class HomeController extends Controller
 {
@@ -43,7 +45,11 @@ class HomeController extends Controller
      */
     public function contact()
     {
-        return view('frontend.contact');
+        $services = Service::where('status', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        return view('frontend.contact', compact('services'));
     }
 
     /**
@@ -84,7 +90,35 @@ class HomeController extends Controller
         $portfolios = Portfolio::where('status', 1)
             ->latest()
             ->get();
-            
+
         return view('frontend.portfolio.index', compact('portfolios'));
+    }
+
+	/**
+     * Store a new contact form submission as a lead.
+     */
+    public function contactStore(Request $request)
+    {
+		// dd($request);
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'phone' => 'nullable|string|max:20',
+            'subject' => 'nullable|string|max:255',
+            'service_id' => 'nullable|exists:services,id',
+            'message' => 'required|string',
+        ]);
+
+        Lead::create([
+            'name' => $validatedData['name'],
+            'email' => $validatedData['email'],
+            'phone' => $validatedData['phone'],
+            'subject' => $validatedData['subject'],
+            'service_id' => $validatedData['service_id'],
+            'message' => $validatedData['message'],
+            'source' => 'landing_page',
+        ]);
+
+        return redirect()->back()->with('success', 'Thank you! Your message has been sent successfully.');
     }
 }
