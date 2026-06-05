@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Service;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -16,8 +17,12 @@ class HomeController extends Controller
 			return inertia()->location(route('home'));
 		}
 
+        $services = Service::where('status', true)
+            ->orderBy('sort_order')
+            ->get();
+
         // Return the Blade view at resources/views/frontend/index.blade.php
-        return view('frontend.index');
+        return view('frontend.index', compact('services'));
     }
 
 
@@ -26,8 +31,11 @@ class HomeController extends Controller
      */
     public function service()
     {
+        $services = Service::where('status', true)
+            ->orderBy('sort_order')
+            ->get();
 
-        return view('frontend.service.index');
+        return view('frontend.service.index', compact('services'));
     }
 
     /**
@@ -35,8 +43,17 @@ class HomeController extends Controller
      */
     public function serviceDetails($slug)
     {
-        $view = 'frontend.service.'.$slug;
-        return view($view, compact('slug'));
+        $service = Service::where('slug', $slug)
+            ->where('status', true)
+            ->firstOrFail();
+
+        $relatedServices = Service::where('status', true)
+            ->where('id', '!=', $service->id)
+            ->orderBy('sort_order')
+            ->limit(3)
+            ->get();
+
+        return view('frontend.service.details', compact('service', 'relatedServices'));
     }
 
     /**
