@@ -1,101 +1,198 @@
-<section id="working-process" class="relative py-16 bg-white">
-	<div class="max-w-7xl mx-auto px-6">
-		<p class="text-center text-sm tracking-widest font-semibold text-green-600">TECHNOLOGIES WE SPECIALIZE IN</p>
-		<h2 class="text-center text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">
-			Technologies We Work With
-		</h2>
-	</div>
+<section id="technology" class="py-24 bg-white dark:bg-[#0B0F19] transition-colors duration-300 relative overflow-hidden">
+	<div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
 
-	<!-- angled dark band -->
-	<div class="absolute inset-x-0 bottom-0 top-24 -z-10">
-		<div class="h-full bg-[#0b0b2a] transform -skew-y-2 origin-top"></div>
-	</div>
+		<div class="text-center" data-aos="fade-up">
+			<span class="inline-block text-sm font-bold tracking-[0.15em] text-indigo-600 dark:text-indigo-400 uppercase mb-3">
+				Our Stack
+			</span>
 
-	<!-- cards -->
-	<div class="max-w-7xl mx-auto px-6 mt-10">
+			<h2 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
+				Technologies We
+				<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-500 dark:from-indigo-400 dark:to-violet-400">
+					Master
+				</span>
+			</h2>
 
-		<div class="mt-10 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-8">
-			<!-- one item -->
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-html5-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">HTML5</span>
-			</div>
+			<p class="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+				We leverage the most robust, modern, and scalable technologies to ensure your digital products stand the test of time.
+			</p>
+		</div>
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-css3-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">CSS3</span>
-			</div>
+		<!-- SCROLL TRACK -->
+		<div class="mt-20 overflow-hidden">
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-javascript-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">JavaScript</span>
-			</div>
+			<div class="flex gap-6 w-max animate-scroll-left">
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-jquery-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">jQuery</span>
-			</div>
+				<!-- ORIGINAL ITEMS -->
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-orange-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-html5-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">HTML5</span>
+				</div>
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-php-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">PHP</span>
-			</div>
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-css3-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">CSS3</span>
+				</div>
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-laravel-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">Laravel</span>
-			</div>
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-yellow-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-javascript-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">JavaScript</span>
+				</div>
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-mysql-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">MySQL</span>
-			</div>
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-600/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-typescript-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">TypeScript</span>
+				</div>
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-vuejs-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">Vue.js</span>
-			</div>
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-typescript-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">TypeScript</span>
-			</div>
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-vuejs-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Vue.js</span>
+				</div>
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<div class="flex flex-col items-center">
-					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 33" class="w-12 h-12">
-						<path fill="#38BDF8" d="M27 0c-7 0-11.3 3.5-13 10.5 2.6-3.5 5.7-4.9 9.3-4.3 
-                    2 0.3 3.4 1.7 5 3.4 2.5 2.6 5.3 5.5 11.4 5.5 
-                    7 0 11.3-3.5 13-10.5-2.6 3.5-5.7 4.9-9.3 4.3 
-                    -2-0.3-3.4-1.7-5-3.4C35 2.9 32.3 0 27 0zm-13 16c-7 0-11.3 3.5-13 10.5 
-                    2.6-3.5 5.7-4.9 9.3-4.3 2 0.3 3.4 1.7 5 3.4 
-                    2.5 2.6 5.3 5.5 11.4 5.5 7 0 11.3-3.5 13-10.5 
-                    -2.6 3.5-5.7 4.9-9.3 4.3 -2-0.3-3.4-1.7-5-3.4 
-                    C22 18.9 19.3 16 14 16z" />
-					</svg>
-					<span class="mt-3 text-sm text-gray-700">Tailwind CSS</span>
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-red-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-laravel-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Laravel</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-sky-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-docker-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Docker</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-amber-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-amazonwebservices-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">AWS</span>
+				</div>
+
+				<!-- DUPLICATE (IMPORTANT FOR SEAMLESS LOOP) -->
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-orange-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-html5-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">HTML5</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-css3-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">CSS3</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-yellow-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-javascript-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">JavaScript</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-600/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-typescript-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">TypeScript</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-vuejs-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Vue.js</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-red-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-laravel-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Laravel</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-sky-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-docker-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Docker</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-amber-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-amazonwebservices-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">AWS</span>
 				</div>
 
 			</div>
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-bootstrap-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">Bootstrap</span>
-			</div>
+			<div class="flex gap-6 w-max animate-scroll-right mt-6">
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-git-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">Git</span>
-			</div>
+				<!-- ORIGINAL ITEMS -->
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-orange-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-html5-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">HTML5</span>
+				</div>
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-docker-plain colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">Docker</span>
-			</div>
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-css3-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">CSS3</span>
+				</div>
 
-			<div class="group flex flex-col items-center" data-aos="fade-up">
-				<i class="devicon-amazonwebservices-plain-wordmark colored text-5xl"></i>
-				<span class="mt-3 text-sm text-gray-700">AWS</span>
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-yellow-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-javascript-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">JavaScript</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-600/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-typescript-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">TypeScript</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-vuejs-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Vue.js</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-red-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-laravel-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Laravel</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-sky-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-docker-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Docker</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-amber-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-amazonwebservices-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">AWS</span>
+				</div>
+
+				<!-- DUPLICATE (IMPORTANT FOR SEAMLESS LOOP) -->
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-orange-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-html5-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">HTML5</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-css3-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">CSS3</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-yellow-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-javascript-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">JavaScript</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-600/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-typescript-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">TypeScript</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-vuejs-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Vue.js</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-red-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-laravel-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Laravel</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-sky-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-docker-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">Docker</span>
+				</div>
+
+				<div class="tech-card group flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-amber-500/30 hover:shadow-lg transition-all duration-300 ease-in-out">
+					<i class="devicon-amazonwebservices-plain colored text-5xl opacity-70 group-hover:opacity-100 transition-opacity"></i>
+					<span class="mt-4 text-sm font-bold">AWS</span>
+				</div>
+
 			</div>
 		</div>
+
 	</div>
 </section>

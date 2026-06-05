@@ -23,7 +23,7 @@
             <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
 
                 <!-- Card -->
-                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-gray-100">
+                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out border border-gray-100">
                     <div class="h-14 w-14 flex items-center justify-center rounded-xl 
                         bg-purple-600/10 text-purple-600 text-2xl mb-4">
                         <i class="fa-solid fa-code"></i>
@@ -34,7 +34,7 @@
                     <p class="mt-2 text-gray-600">Secure, scalable and maintainable apps powered by Laravel & PHP 8+.</p>
                 </div>
 
-                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-gray-100">
+                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out border border-gray-100">
                     <div class="h-14 w-14 flex items-center justify-center rounded-xl 
                         bg-purple-600/10 text-purple-600 text-2xl mb-4">
                         <i class="fa-solid fa-diagram-project"></i>
@@ -45,7 +45,7 @@
                     <p class="mt-2 text-gray-600">Robust REST APIs that power apps, dashboards, mobile & integrations.</p>
                 </div>
 
-                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-gray-100">
+                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out border border-gray-100">
                     <div class="h-14 w-14 flex items-center justify-center rounded-xl 
                         bg-purple-600/10 text-purple-600 text-2xl mb-4">
                         <i class="fa-solid fa-cart-shopping"></i>
@@ -57,7 +57,7 @@
                     </p>
                 </div>
 
-                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-gray-100">
+                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out border border-gray-100">
                     <div class="h-14 w-14 flex items-center justify-center rounded-xl 
                         bg-purple-600/10 text-purple-600 text-2xl mb-4">
                         <i class="fa-solid fa-gauge-high"></i>
@@ -68,7 +68,7 @@
                     <p class="mt-2 text-gray-600">Analytics dashboards, permission/role systems, exports & reports.</p>
                 </div>
 
-                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-gray-100">
+                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out border border-gray-100">
                     <div class="h-14 w-14 flex items-center justify-center rounded-xl 
                         bg-purple-600/10 text-purple-600 text-2xl mb-4">
                         <i class="fa-solid fa-bug"></i>
@@ -79,7 +79,7 @@
                     <p class="mt-2 text-gray-600">Functional, performance and automation testing for reliable releases.</p>
                 </div>
 
-                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-gray-100">
+                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out border border-gray-100">
                     <div class="h-14 w-14 flex items-center justify-center rounded-xl 
                         bg-purple-600/10 text-purple-600 text-2xl mb-4">
                         <i class="fa-solid fa-pencil-ruler"></i>
@@ -90,7 +90,7 @@
                     <p class="mt-2 text-gray-600">Vue/Tailwind modern interfaces with smooth, user-friendly experience.</p>
                 </div>
 
-                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-gray-100">
+                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out border border-gray-100">
                     <div class="h-14 w-14 flex items-center justify-center rounded-xl 
                         bg-purple-600/10 text-purple-600 text-2xl mb-4">
                         <i class="fa-solid fa-arrows-rotate"></i>
@@ -101,7 +101,7 @@
                     <p class="mt-2 text-gray-600">Docker, GitHub Actions, server deploys, monitoring & backups.</p>
                 </div>
 
-                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all border border-gray-100">
+                <div class="group bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out border border-gray-100">
                     <div class="h-14 w-14 flex items-center justify-center rounded-xl 
                         bg-purple-600/10 text-purple-600 text-2xl mb-4">
                         <i class="fa-solid fa-headset"></i>

@@ -18,7 +18,7 @@
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
 
                 <!-- Project Card -->
-                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition p-4 border border-gray-100">
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out p-4 border border-gray-100">
                     <div class="rounded-xl overflow-hidden">
                         <img src="{{ asset('frontend/img/ecom_admin.png')}}"
                             class="w-full h-48 object-cover group-hover:scale-105 transition duration-300"
@@ -37,7 +37,7 @@
                 </div>
 
                 <!-- Project Card -->
-                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition p-4 border border-gray-100">
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out p-4 border border-gray-100">
                     <div class="rounded-xl overflow-hidden">
                         <img src="{{ asset('frontend/img/ecom_admin.png')}}"
                             class="w-full h-48 object-cover group-hover:scale-105 transition duration-300"
@@ -56,7 +56,7 @@
                 </div>
 
                 <!-- Project Card -->
-                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition p-4 border border-gray-100">
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out p-4 border border-gray-100">
                     <div class="rounded-xl overflow-hidden">
                         <img src="/images/projects/ecommerce.png"
                             class="w-full h-48 object-cover group-hover:scale-105 transition duration-300"
@@ -75,7 +75,7 @@
                 </div>
 
                 <!-- Project Card -->
-                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition p-4 border border-gray-100">
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out p-4 border border-gray-100">
                     <div class="rounded-xl overflow-hidden">
                         <img src="/images/projects/pos.png"
                             class="w-full h-48 object-cover group-hover:scale-105 transition duration-300"
@@ -94,7 +94,7 @@
                 </div>
 
                 <!-- Project Card -->
-                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition p-4 border border-gray-100">
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out p-4 border border-gray-100">
                     <div class="rounded-xl overflow-hidden">
                         <img src="/images/projects/erp.png"
                             class="w-full h-48 object-cover group-hover:scale-105 transition duration-300"
@@ -113,7 +113,7 @@
                 </div>
 
                 <!-- Project Card -->
-                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition p-4 border border-gray-100">
+                <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out p-4 border border-gray-100">
                     <div class="rounded-xl overflow-hidden">
                         <img src="/images/projects/lms.png"
                             class="w-full h-48 object-cover group-hover:scale-105 transition duration-300"
