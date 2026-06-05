@@ -31,6 +31,22 @@ class HomeController extends Controller
     }
 
     /**
+     * Display the frontend about page using Blade.
+     */
+    public function about()
+    {
+        return view('frontend.about');
+    }
+
+    /**
+     * Display the frontend contact page using Blade.
+     */
+    public function contact()
+    {
+        return view('frontend.contact');
+    }
+
+    /**
      * Display the frontend service page using Blade.
      */
     public function service()
