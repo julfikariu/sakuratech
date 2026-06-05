@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Portfolio;
 use App\Models\Service;
 use Illuminate\Http\Request;
 
@@ -21,10 +22,13 @@ class HomeController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        // Return the Blade view at resources/views/frontend/index.blade.php
-        return view('frontend.index', compact('services'));
-    }
+        $portfolios = Portfolio::where('status', 1)
+            ->latest()
+            ->get();
 
+        // Return the Blade view at resources/views/frontend/index.blade.php
+        return view('frontend.index', compact('services', 'portfolios'));
+    }
 
     /**
      * Display the frontend service page using Blade.
@@ -57,19 +61,14 @@ class HomeController extends Controller
     }
 
     /**
-     * Display the frontend project page using Blade.
+     * Display the frontend portfolio page using Blade.
      */
-    public function project()
+    public function portfolio()
     {
-        return view('frontend.project.index');
-    }
-
-    /**
-     * Display the frontend project details page using Blade.
-     */
-    public function projectDetails($slug)
-    {
-        $view = 'frontend.project.'.$slug;
-        return view($view, compact('slug'));
+        $portfolios = Portfolio::where('status', 1)
+            ->latest()
+            ->get();
+            
+        return view('frontend.portfolio.index', compact('portfolios'));
     }
 }

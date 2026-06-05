@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
 			PermissionsTableSeeder::class,
 			AllPermissionsToAdminSeeder::class,
             // TicketSeeder::class,
+            PortfolioSeeder::class,
         ]);
 
         // Assign Super Admin role to the first user

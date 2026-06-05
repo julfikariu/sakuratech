@@ -18,7 +18,7 @@
                 <a href="{{ url('/#home') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-semibold text-sm transition-colors duration-300" data-i18n="nav.home">Home</a>
                 <a href="{{ url('/#about') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-semibold text-sm transition-colors duration-300" data-i18n="nav.about">About</a>
                 <a href="{{ route('service') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-semibold text-sm transition-colors duration-300" data-i18n="nav.services">Services</a>
-                <a href="{{ route('project') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-semibold text-sm transition-colors duration-300" data-i18n="nav.projects">Projects</a>
+                <a href="{{ route('portfolio') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-semibold text-sm transition-colors duration-300" data-i18n="nav.projects">Portfolio</a>
                 <a href="{{ url('/#contact') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-semibold text-sm transition-colors duration-300" data-i18n="nav.contact">Contact</a>
             </div>
 
@@ -68,10 +68,10 @@
         <div id="mobileMenu" class="max-h-0 overflow-hidden md:hidden transition-all duration-300">
             <div class="flex flex-col space-y-1 pt-4 pb-4 border-t border-slate-200 dark:border-slate-800 mt-4">
                 <a href="{{ route('home') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-semibold py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-sm">Home</a>
-                <a href="{{ route('about') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-semibold py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-sm">About</a>
+                <a href="{{ url('/#about') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-semibold py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-sm">About</a>
                 <a href="{{ route('service') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-semibold py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-sm">Services</a>
-                <a href="{{ route('project') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-semibold py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-sm">Projects</a>
-                <a href="{{ route('contact') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-semibold py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-sm">Contact</a>
+                <a href="{{ route('portfolio') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-semibold py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-sm">Portfolio</a>
+                <a href="{{ url('/#contact') }}" class="nav-link text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-semibold py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-sm">Contact</a>
                 <div class="pt-4">
                     <a href="/login" class="flex justify-center items-center px-5 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm w-full">
                         <span>Get Started</span>

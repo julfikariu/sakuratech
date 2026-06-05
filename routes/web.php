@@ -17,8 +17,7 @@ Route::get('/service', [HomeController::class, 'service'])->name('service');
 Route::get('/service/{slug}', [HomeController::class, 'serviceDetails'])->name('service.details');
 
 
-Route::get('/project', [HomeController::class, 'project'])->name('project');
-Route::get('/project/{slug}', [HomeController::class, 'projectDetails'])->name('project.details');
+Route::get('/portfolio', [HomeController::class, 'portfolio'])->name('portfolio');
 
 Route::get('dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 

@@ -10,8 +10,8 @@
     <!-- OUR SERVICES -->
     @include('frontend.partials.service')
     
-    <!-- WORK PROJECT -->
-    @include('frontend.partials.our_project')
+    <!-- PORTFOLIO SECTION -->
+    @include('frontend.partials.portfolio_section')
 
     <!-- WORK PROCESS -->
     @include('frontend.partials.working_second')

@@ -41,7 +41,7 @@
                     <li><a href="#home" class="text-sm hover:text-white flex items-center transition-colors"><i class="fas fa-chevron-right text-[10px] mr-2 text-indigo-500"></i> Home</a></li>
                     <li><a href="#about" class="text-sm hover:text-white flex items-center transition-colors"><i class="fas fa-chevron-right text-[10px] mr-2 text-indigo-500"></i> About Us</a></li>
                     <li><a href="#services" class="text-sm hover:text-white flex items-center transition-colors"><i class="fas fa-chevron-right text-[10px] mr-2 text-indigo-500"></i> Our Services</a></li>
-                    <li><a href="#projects" class="text-sm hover:text-white flex items-center transition-colors"><i class="fas fa-chevron-right text-[10px] mr-2 text-indigo-500"></i> Case Studies</a></li>
+                    <li><a href="{{ route('portfolio') }}" class="text-sm hover:text-white flex items-center transition-colors"><i class="fas fa-chevron-right text-[10px] mr-2 text-indigo-500"></i> Portfolio</a></li>
                     <li><a href="#contact" class="text-sm hover:text-white flex items-center transition-colors"><i class="fas fa-chevron-right text-[10px] mr-2 text-indigo-500"></i> Contact</a></li>
                 </ul>
             </div>
