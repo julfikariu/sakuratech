@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { Role } from '@/types/models';
 import { useForm } from '@inertiajs/vue3';
-import { Search, ShieldCheck } from 'lucide-vue-next';
+import { Save, Search, ShieldCheck, X, Loader2Icon } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 import { updatePermissions } from '@/actions/App/Http/Controllers/Admin/RoleController';
 
@@ -189,15 +189,15 @@ function submit() {
         <template #footer>
             <div class="flex justify-between w-full gap-4">
                 <Button variant="outline" @click="emit('close')">
-                    Cancel
+                   <X class="w-4 h-4" /> Cancel
                 </Button>
                 <Button
                     @click="submit"
                     :disabled="form.processing"
                     class="w-40"
                 >
-                    <span v-if="form.processing">Saving...</span>
-                    <span v-else>Save Changes</span>
+                    <span v-if="form.processing"><Loader2Icon class="w-4 h-4 animate-spin inline" /> Saving...</span>
+                    <span v-else> <Save class="w-4 h-4 inline" /> Save Changes</span>
                 </Button>
             </div>
         </template>

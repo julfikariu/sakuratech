@@ -82,6 +82,7 @@ const submit = () => {
     } else {
         form.post(ticketStore().url, {
             preserveScroll: true,
+			showProgress:false,
         });
     }
 };
@@ -95,22 +96,29 @@ const breadcrumbs = [
 <template>
     <Head :title="is_edit ? 'Edit Ticket' : 'Create Ticket'" />
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="p-6 max-w-7xl mx-auto">
-            <div class="flex items-center justify-between mb-6">
-                <div class="flex items-center gap-4">
-                    <Button variant="ghost" size="icon" as-child>
-                        <Link :href="ticketIndex().url">
-                            <ArrowLeft class="w-5 h-5" />
-                        </Link>
-                    </Button>
-                    <h1 class="text-3xl font-bold tracking-tight">{{ is_edit ? 'Edit Ticket' : 'Create New Ticket' }}</h1>
-                </div>
-                <Button @click="submit" :disabled="form.processing" class="gap-2">
-                    <Loader2 v-if="form.processing" class="w-4 h-4 animate-spin" />
-                    <Save v-else class="w-4 h-4" />
-                    {{ is_edit ? 'Update Ticket' : 'Create Ticket' }}
-                </Button>
-            </div>
+        <div class="p-6 ">
+			<div class="flex items-center justify-between mb-4">
+				<!-- Left Side -->
+				<div class="flex items-center space-x-3">
+					<div class="flex items-center space-x-2">
+						<h2 class="text-xl font-bold">{{ is_edit ? 'Edit Ticket' : 'Create New Ticket' }}</h2>
+					</div>
+				</div>
+				<!-- Right Side -->
+				<div class="flex items-center space-x-2">
+					<Button variant="ghost" size="default" as-child>
+						<Link :href="ticketIndex().url">
+							<ArrowLeft class="w-5 h-5" /> Back
+						</Link>
+					</Button>
+
+					 <Button @click="submit" :disabled="form.processing" class="gap-2">
+						<Loader2 v-if="form.processing" class="w-4 h-4 animate-spin" />
+						<Save v-else class="w-4 h-4" />
+						{{ is_edit ? 'Update Ticket' : 'Create Ticket' }}
+					</Button>
+				</div>
+			</div>
 
             <div class="grid grid-cols-12 gap-6">
                 <!-- Left Column: Metadata -->

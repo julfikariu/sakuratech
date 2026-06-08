@@ -94,14 +94,14 @@ const invoiceTotal = computed(() => {
 					</div>
 				</div>
 
-				
+
 			</div>
 
             <div class="">
-                <Card class="w-full">
+                <Card class="w-full pt-1">
                     <CardContent>
 
-                        <div class="flex justify-between items-center border-b pb-4 mb-4">
+                        <div class="flex justify-between items-center border-b pb-2 mb-2">
                             <div class="">
                                 <CardTitle class="text-2xl font-bold py-3">Invoice</CardTitle>
                                 <div class="text-m text-gray-600">{{ props.invoice.invoice_id ?? ('INV-' + (props.invoice.id ?? '')) }}</div>
@@ -111,7 +111,7 @@ const invoiceTotal = computed(() => {
                             </div>
                         </div>
 
-                        <div class="flex justify-between items-start mb-6">
+                        <div class="flex justify-between items-start mb-4">
                             <div class="">
                                 <CardTitle class="text-xl font-bold py-3">Sakura Soft Tech</CardTitle>
                                 <CardDescription class="text-sm text-gray-600">140/12 , Tokiyo</CardDescription>
@@ -218,7 +218,7 @@ const invoiceTotal = computed(() => {
                         <!-- Action Buttons -->
                         <div class="flex justify-between border-t pt-2 mt-6">
                             <Link :href="invoiceIndex().url">
-                                <Button type="button" variant="default" >                                
+                                <Button type="button" variant="default" >
                                    <ArrowLeft class="w-4 h-4 mr-2" /> Back
                                 </Button>
                             </Link>

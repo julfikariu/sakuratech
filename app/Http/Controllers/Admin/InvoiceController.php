@@ -41,6 +41,7 @@ class InvoiceController extends Controller
                 'company_name' => $client->company_name,
             ];
         });
+
         return Inertia::render('admin/invoices/CreateModal', [
             'clients' => $clients,
             'is_edit' => false,

@@ -91,14 +91,15 @@ function submitForm() {
 			<form @submit.prevent="submitForm">
 				<div class="grid gap-6">
 
-					<div class="flex items-center">
+					<div class="flex items-center mt-1">
 						<Label class="w-1/8 justify-end mr-4">Client : </Label>
 						<div class="w-7/8">
-							<Select v-model="form.client_id" name="client_id" :disabled="props.clients.length === 1">
+							<Select v-model="form.client_id" name="client_id" :disabled="props.clients.length === 0">
 								<SelectTrigger class="w-full">
 									<SelectValue placeholder="Select client" />
 								</SelectTrigger>
 								<SelectContent>
+									 <SelectItem :value="0">Select Client</SelectItem>
 									<SelectItem v-for="u in props.clients" :key="u.id" :value="u.id">{{ u.company_name
 									}}</SelectItem>
 								</SelectContent>

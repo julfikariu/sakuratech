@@ -80,7 +80,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 				<RoleForm :mode="modalMode" :role="editingRole" @closemodal="closeModal" />
 			</Modal>
 
-						<div class="flex items-center justify-between mb-4">
+			<div class="flex items-center justify-between mb-4">
 				<!-- Left Side -->
 				<div class="flex items-center space-x-3">
 					<div class="flex items-center space-x-2">

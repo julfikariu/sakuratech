@@ -66,10 +66,10 @@ interface Client {
     company_name: string;
 }
 
-interface Props { 
+interface Props {
     invoice: Invoice[];
     clients: Client[];
-    invoiceItems?: InvoiceItem[];    
+    invoiceItems?: InvoiceItem[];
 }
 
 const props = defineProps<Props>();
@@ -171,15 +171,13 @@ const removeItem = (index: number) => {
 <template>
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="p-6">
-            			<div class="flex items-center justify-between mb-4">
+			<div class="flex items-center justify-between mb-4">
 				<!-- Left Side -->
 				<div class="flex items-center space-x-3">
 					<div class="flex items-center space-x-2">
 						<h2 class="text-xl font-bold">Invoice Edit</h2>
 					</div>
 				</div>
-
-				
 			</div>
 
             <div class="">
@@ -251,11 +249,11 @@ const removeItem = (index: number) => {
                                         <Badge variant="destructive" class=" px-4 py-1 text-sm">
                                             $0.00
                                         </Badge>
-                                    </div>                                    
+                                    </div>
                                 </div>
                             </div>
                         </div>
-            
+
 
                         <!-- Table Header -->
                         <div class="overflow-x-auto mb-4">
@@ -267,7 +265,7 @@ const removeItem = (index: number) => {
                                         <th class="text-center py-3 px-4 font-semibold text-gray-700 w-20">Qty</th>
                                         <th class="text-center py-3 px-4 font-semibold text-gray-700 w-20">Unit</th>
                                         <th class="text-right py-3 px-4 font-semibold text-gray-700 w-24">Rate</th>
-                                        <th class="text-right py-3 px-4 font-semibold text-gray-700 w-24">Total</th>                                        
+                                        <th class="text-right py-3 px-4 font-semibold text-gray-700 w-24">Total</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -298,11 +296,11 @@ const removeItem = (index: number) => {
                                             <input type="number" v-model="invitem.rate"
                                                 class="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-right"
                                                 placeholder="0.00" />
-                                        </td>                                        
+                                        </td>
                                         <td class="py-3 px-2 text-right font-semibold text-gray-700 bg-gray-100">
                                             {{ (invitem.qty * invitem.rate).toFixed(2) }}
                                         </td>
-                                       
+
                                     </tr>
                                 </tbody>
                             </table>
@@ -311,16 +309,16 @@ const removeItem = (index: number) => {
                                 <Button @click="addItem" type="button" variant="edit" class="gap-0">
                                     <Plus class="w-4 h-4 mr-2" /> Add New
                                 </Button>
-                            </div> 
+                            </div>
 
 
                             <div class="flex justify-end mt-6">
-                                <div class="w-1/3">                                   
+                                <div class="w-1/3">
                                     <div class="flex justify-between items-center pt-2 mt-2">
                                         <span class="text-gray-900 font-bold">Total:</span>
                                         <span class="font-bold text-gray-900">${{ invoiceTotal.toFixed(2) }}</span>
                                     </div>
-                                </div> 
+                                </div>
                             </div>
                         </div>
 
@@ -333,7 +331,7 @@ const removeItem = (index: number) => {
 
                         <!-- Action Buttons -->
                         <div class="flex justify-between border-t pt-2 mt-6">
-                            <Button type="button" variant="outline" class="px-6 py-2">                                
+                            <Button type="button" variant="outline" class="px-6 py-2">
                                 Exit Editing Mode
                             </Button>
                             <Button type="button" variant="save" class="gap-0" :disabled="form.processing" @click.prevent="save">

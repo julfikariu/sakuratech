@@ -31,16 +31,15 @@ const breadcrumbs: BreadcrumbItem[] = [
 <template>
 <AppLayout :breadcrumbs="breadcrumbs">
     <div class="p-6">
-        			<div class="flex items-center justify-between mb-4">
-				<!-- Left Side -->
-				<div class="flex items-center space-x-3">
-					<div class="flex items-center space-x-2">
-						<h2 class="text-xl font-bold">{{ `Ticket - ${props.ticket.title}` }}</h2>
-					</div>
+		<div class="flex items-center justify-between mb-4">
+			<!-- Left Side -->
+			<div class="flex items-center space-x-3">
+				<div class="flex items-center space-x-2">
+					<h2 class="text-xl font-bold">{{ `Ticket - ${props.ticket.title}` }}</h2>
 				</div>
-
-				
 			</div>
+
+		</div>
 
         <div class="mt-6 bg-white dark:bg-gray-900 rounded shadow">
             <div class="p-6">

@@ -72,21 +72,14 @@ const breadcrumbs = [
 <template>
     <Head :title="`Ticket - ${ticket.title}`" />
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="p-6 max-w-7xl mx-auto">
+        <div class="p-6">
             <!-- Header Actions -->
             <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
                 <div class="flex items-center gap-4">
-                    <Button variant="ghost" size="icon" as-child>
-                        <Link :href="ticketIndex().url">
-                            <ArrowLeft class="w-5 h-5" />
-                        </Link>
-                    </Button>
-                    <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <Badge variant="outline" class="font-mono">#{{ ticket.id }}</Badge>
-                            <Badge :class="getStatusColor(ticket.status)">{{ ticket.status }}</Badge>
-                        </div>
-                        <h1 class="text-3xl font-bold tracking-tight">{{ ticket.title }}</h1>
+
+                    <div class="flex items-center gap-2">
+                        <Badge variant="outline" class="font-mono text-xl">#{{ ticket.id }}</Badge>
+						<h2 class="text-xl font-bold tracking-tight">{{ ticket.title }}</h2>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -100,12 +93,12 @@ const breadcrumbs = [
 
             <div class="grid grid-cols-12 gap-6">
                 <!-- Left Column: Summary -->
-                <div class="col-span-12 lg:col-span-4 space-y-6">
+                <div class="col-span-12 lg:col-span-4 space-y-4">
                     <Card>
                         <CardHeader>
                             <CardTitle class="text-lg">Metadata</CardTitle>
                         </CardHeader>
-                        <CardContent class="space-y-6">
+                        <CardContent class="space-y-4">
                             <div class="space-y-4">
                                 <div class="flex items-start gap-3">
                                     <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">
@@ -175,7 +168,7 @@ const breadcrumbs = [
                 </div>
 
                 <!-- Right Column: Thread -->
-                <div class="col-span-12 lg:col-span-8 space-y-8">
+                <div class="col-span-12 lg:col-span-8 space-y-6">
                     <!-- Original Post -->
                     <Card class="border-primary/20 shadow-lg shadow-primary/5">
                         <CardHeader class="flex flex-row items-center gap-4 bg-slate-50/50 dark:bg-slate-900/50 border-b pb-4">
@@ -188,9 +181,9 @@ const breadcrumbs = [
                                     <Clock class="w-3 h-3" /> {{ ticket.creator.time_ago }}
                                 </p>
                             </div>
-                            <Badge variant="outline" class="bg-primary/5 text-primary border-primary/20">OP</Badge>
+							<Badge :class="getStatusColor(ticket.status)">{{ ticket.status }}</Badge>
                         </CardHeader>
-                        <CardContent class="pt-6">
+                        <CardContent class="">
                             <div class="prose prose-slate dark:prose-invert max-w-none" v-html="ticket.description"></div>
                         </CardContent>
                     </Card>
@@ -202,8 +195,8 @@ const breadcrumbs = [
                             <!-- Timeline Dot -->
                             <div class="absolute left-3 top-5 h-4 w-4 rounded-full border-4 border-background bg-slate-300 dark:bg-slate-600 z-10"></div>
 
-                            <Card>
-                                <CardHeader class="flex flex-row items-center gap-4 py-3 border-b bg-slate-50/30">
+                            <Card class="gap-0">
+                                <CardHeader class="flex flex-row items-center gap-4 py-0 border-b bg-slate-50/30 [.border-b]:pb-4">
                                     <Avatar class="h-8 w-8">
                                         <AvatarFallback>{{ reply.user.name.charAt(0) }}</AvatarFallback>
                                     </Avatar>
@@ -226,7 +219,7 @@ const breadcrumbs = [
                     </div>
 
                     <!-- Reply Form -->
-                    <Card class="mt-12 border-2 border-primary/10 shadow-xl">
+                    <Card class="mt-8 border-2 border-primary/10 shadow-xl">
                         <CardHeader>
                             <CardTitle class="text-lg flex items-center gap-2 text-primary">
                                 <MessageSquare class="w-5 h-5" /> Post a Reply
